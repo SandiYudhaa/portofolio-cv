@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "owner": "SandiYudhaa",
+    "repo": "portofolio-cv",
+    "branch": "main"
+  },
   "profile": {
     "name": "Sandi Yudha",
     "role": "Mahasiswa S1 Teknologi Informasi (Semester 7) • Pengembangan Sistem & Inovasi Teknologi",
@@ -202,10 +207,5 @@
       "Problem Solving",
       "Manajemen Waktu"
     ]
-  },
-  "meta": {
-    "owner": "SandiYudhaa",
-    "repo": "portofolio-cv",
-    "branch": "main"
   }
 }
