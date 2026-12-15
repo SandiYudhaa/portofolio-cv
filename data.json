@@ -202,5 +202,10 @@
       "Problem Solving",
       "Manajemen Waktu"
     ]
+  },
+  "meta": {
+    "owner": "SandiYudhaa",
+    "repo": "portofolio-cv",
+    "branch": "main"
   }
 }
