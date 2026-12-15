@@ -78,6 +78,11 @@
     main, section, article, aside, form {
       text-align: left;
     }
+
+    .text-justify {
+      text-align: justify;
+      text-justify: inter-word;
+    }
   </style>
 </head>
 <body class="bg-executive text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-blue-700 selection:text-white transition-colors duration-300 min-h-screen overflow-x-hidden">
@@ -154,7 +159,7 @@
           <p class="text-sm sm:text-base lg:text-lg font-semibold text-blue-800 dark:text-blue-400 leading-snug max-w-[60ch]" id="heroRole"></p>
         </div>
 
-        <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.78] max-w-[65ch]" id="heroSummary"></p>
+        <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.78] max-w-[65ch] text-justify" id="heroSummary"></p>
 
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
           <button type="button" onclick="openCvModal()" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
@@ -301,7 +306,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
         <div class="lg:col-span-5 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75]">
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">
             Formulir di samping digunakan untuk mengirimkan pesan secara langsung melalui layanan WhatsApp atau surat elektronik (Email).
           </p>
           <div class="space-y-3 text-sm">
@@ -951,7 +956,7 @@
             </div>
             <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] sm:text-xs">${esc(e.period)}</span>
           </div>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.7] max-w-[65ch]">
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.7] max-w-[65ch] text-justify">
             ${(e.points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}
           </ul>
         </article>
@@ -974,7 +979,7 @@
           <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(DATA.award.period)}</span>
         </div>
         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${esc(DATA.award.title)}</h3>
-        <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.75]">${esc(DATA.award.desc)}</p>
+        <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">${esc(DATA.award.desc)}</p>
       `;
 
       document.getElementById('projectList').innerHTML = (DATA.projects || []).map(pr => `
@@ -985,8 +990,8 @@
               <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${esc(pr.period)}</span>
             </div>
             <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${esc(pr.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[65ch]">${esc(pr.summary)}</p>
-            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68]">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[65ch] text-justify">${esc(pr.summary)}</p>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68] text-justify">
               ${(pr.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}
             </ul>
           </div>
@@ -1006,7 +1011,7 @@
             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(o.period)}</span>
           </div>
           <div class="text-xs font-medium text-blue-800 dark:text-blue-400">${esc(o.org)}</div>
-          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(o.desc)}</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7] text-justify">${esc(o.desc)}</p>
         </div>
       `).join('');
 
@@ -1017,7 +1022,7 @@
             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(c.period)}</span>
           </div>
           <div class="text-xs font-medium text-teal-700 dark:text-teal-400">${esc(c.event)}</div>
-          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(c.desc)}</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7] text-justify">${esc(c.desc)}</p>
         </div>
       `).join('');
 
@@ -1047,7 +1052,7 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPdf ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'}">${isPdf ? 'Dokumen PDF' : 'Gambar'}</span>
               </div>
               <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${esc(cert.title)}</h3>
-              <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.72] max-w-[65ch]">${esc(cert.desc)}</p>
+              <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.72] max-w-[65ch] text-justify">${esc(cert.desc)}</p>
               ${isImg ? `
                 <div class="pt-2">
                   <img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(cert.file_url)}')" alt="${escAttr(cert.title)}" onclick="openFileViewer('${escAttr(cert.title)}', '${escAttr(cert.file_url)}', 'image')" class="w-full h-44 object-cover rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-95 transition" />
@@ -1082,7 +1087,7 @@
               <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono uppercase">${isPdf ? 'PDF' : (isImg ? 'GAMBAR' : 'DOKUMEN')}</span>
             </div>
             <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${esc(doc.title)}</h3>
-            ${doc.desc ? `<p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(doc.desc)}</p>` : ''}
+            ${doc.desc ? `<p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7] text-justify">${esc(doc.desc)}</p>` : ''}
           </div>
           <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
             <span class="text-xs text-slate-400 truncate max-w-[180px]">${esc(doc.file_name || '')}</span>
