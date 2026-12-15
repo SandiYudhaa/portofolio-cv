@@ -1283,10 +1283,11 @@
     }
     waInputEl.addEventListener('input', updateWaButtonLabel);
 
-    // Template pesan WhatsApp gaya Chatbot Assistant Premium (khusus ke nomor tujuan input pengguna)
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
+    // Kirim pesan WhatsApp otomatis di latar belakang melalui Vercel Serverless Function (/api/send-wa)
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
+      const form = e.target;
+      const fd = new FormData(form);
       const nama = String(fd.get('name') || '').trim();
       const email = String(fd.get('email') || '').trim();
       const subjek = String(fd.get('subject') || '').trim();
@@ -1299,31 +1300,41 @@
         return;
       }
 
-      const now = new Date();
-      const waktu = now.toLocaleString('id-ID', {
-        day: '2-digit', month: 'short', year: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      }) + ' WIB';
-      const refId = `SY-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getTime()).slice(-4)}`;
+      const prevLabel = waBtnEl.textContent;
+      waBtnEl.disabled = true;
+      waBtnEl.classList.add('opacity-60', 'cursor-not-allowed');
+      waBtnEl.textContent = 'Mengirim pesan...';
 
-      const text = [
-        `🤖 *SANDI YUDHA — ASSISTANT PORTAL*`,
-        `_Notifikasi Pesan Masuk Resmi_`,
-        ``,
-        `\`ID Ref : ${refId}\``,
-        `\`Waktu  : ${waktu}\``,
-        `────────────────────`,
-        `👤 *Pengirim* : ${nama}`,
-        `📧 *Email*    : ${email}`,
-        `📌 *Subjek*   : ${subjek}`,
-        `────────────────────`,
-        `💬 *Detail Pesan:*`,
-        `> ${pesan.replace(/\n/g, '\n> ')}`,
-        `────────────────────`,
-        `_Pesan ini dibuat otomatis melalui sistem formulir portofolio resmi Sandi Yudha._`
-      ].join('\n');
+      try {
+        const res = await fetch('/api/send-wa', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nama,
+            email: email,
+            subject: subjek,
+            message: pesan,
+            wa_target: targetWa
+          })
+        });
 
-      window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Gagal mengirim pesan WhatsApp.');
+        }
+
+        form.reset();
+        updateWaButtonLabel();
+        showToast(`Pesan terkirim otomatis (ID Ref: ${data.refId || 'OK'}).`);
+      } catch (err) {
+        showToast(`Gagal mengirim: ${err.message}`);
+      } finally {
+        waBtnEl.disabled = false;
+        waBtnEl.classList.remove('opacity-60', 'cursor-not-allowed');
+        if (waBtnEl.textContent === 'Mengirim pesan...') {
+          waBtnEl.textContent = prevLabel;
+        }
+      }
     });
 
     function sendViaEmail() {
