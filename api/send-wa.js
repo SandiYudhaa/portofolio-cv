@@ -34,38 +34,57 @@ module.exports = async function handler(req, res) {
     }
 
     const now = new Date();
-    const waktu = new Intl.DateTimeFormat('id-ID', {
+    const parts = new Intl.DateTimeFormat('id-ID', {
       timeZone: 'Asia/Jakarta',
       day: '2-digit',
       month: 'short',
       year: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
-    }).format(now) + ' WIB';
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(now);
 
-    const refId = `SY-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getTime()).slice(-4)}`;
+    const pMap = {};
+    for (const part of parts) {
+      if (part.type !== 'literal') pMap[part.type] = part.value;
+    }
+    const waktu = `${pMap.day} ${pMap.month} ${pMap.year}, ${pMap.hour}.${pMap.minute} WIB`;
+
+    const jktDateParts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(now);
+    const dMap = {};
+    for (const part of jktDateParts) {
+      if (part.type !== 'literal') dMap[part.type] = part.value;
+    }
+    const refId = `SY-${dMap.year}${dMap.month}${dMap.day}-${String(now.getTime()).slice(-4)}`;
+
+    const cleanPesan = pesan.replace(/\r\n/g, '\n').trim().replace(/\n/g, '\n> ');
 
     const text = [
       `🤖 *SANDI YUDHA — ASSISTANT PORTAL*`,
       `_Notifikasi Pesan Masuk Resmi_`,
-      ``,
-      `\`ID Ref : ${refId}\``,
-      `\`Waktu  : ${waktu}\``,
-      `────────────────────`,
-      `👤 *Pengirim* : ${nama}`,
-      `📧 *Email*    : ${email}`,
-      `📌 *Subjek*   : ${subjek}`,
-      `────────────────────`,
-      `💬 *Detail Pesan:*`,
-      `> ${pesan.replace(/\n/g, '\n> ')}`,
-      `────────────────────`,
-      `_Pesan ini dikirim otomatis melalui sistem formulir portofolio resmi Sandi Yudha._`
+      `━━━━━━━━━━━━━━`,
+      `• *ID Ref :* ${refId}`,
+      `• *Waktu  :* ${waktu}`,
+      `• *Pengirim:* ${nama}`,
+      `• *Email  :* ${email}`,
+      `• *Subjek :* ${subjek}`,
+      `━━━━━━━━━━━━━━`,
+      `💬 *Pesan:*`,
+      `> ${cleanPesan}`,
+      `━━━━━━━━━━━━━━`,
+      `_Dikirim melalui sistem formulir portofolio resmi Sandi Yudha._`
     ].join('\n');
 
     const params = new URLSearchParams();
     params.append('target', targetWa);
     params.append('message', text);
     params.append('countryCode', '62');
+    params.append('footer', 'false');
 
     const fonnteRes = await fetch('https://api.fonnte.com/send', {
       method: 'POST',
