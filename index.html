@@ -24,36 +24,56 @@
     };
   </script>
   <style>
+    /* Lapisan 1: Architectural Grid halus (sapphire slate -> midnight slate di dark mode) */
     .bg-arch-grid {
       background-size: 48px 48px;
       background-image:
-        linear-gradient(to right, rgba(30, 58, 138, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 58, 138, 0.055) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 55%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 55%, transparent 100%);
+        linear-gradient(to right, rgba(30, 58, 138, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 58, 138, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 88% 68% at 50% 15%, #000 52%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 68% at 50% 15%, #000 52%, transparent 100%);
     }
     .dark .bg-arch-grid {
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+        linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
     }
+
+    /* Lapisan 2: Dot Matrix berjarak 24px dengan aksen emerald/teal & sky di dark mode */
     .bg-dot-matrix {
       background-size: 24px 24px;
       background-image: radial-gradient(rgba(15, 118, 110, 0.14) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 75% 75% at 50% 40%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 40%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 78% at 50% 42%, #000 28%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 42%, #000 28%, transparent 100%);
     }
     .dark .bg-dot-matrix {
-      background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
     }
+
+    /* Permukaan kartu bersih dengan kontras terjaga */
     .card-surface {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .dark .card-surface {
-      background: rgba(15, 23, 42, 0.80);
+      background: rgba(15, 23, 42, 0.82);
     }
+    .card-surface:hover {
+      border-color: rgba(29, 78, 216, 0.35);
+      box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
+    }
+    .dark .card-surface:hover {
+      border-color: rgba(96, 165, 250, 0.35);
+      box-shadow: 0 10px 28px -12px rgba(2, 6, 23, 0.65);
+    }
+
+    /* Tipografi rata kiri konsisten di seluruh area konten */
+    main, section, article, aside, form, modal, #cvPrintSheet {
+      text-align: left;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #cvPrintSheet, #cvPrintSheet * { visibility: visible; }
@@ -67,21 +87,21 @@
 </head>
 <body class="bg-[#F8FAFC] dark:bg-[#080E1E] text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-blue-700 selection:text-white transition-colors duration-300">
 
-  <!-- Latar Belakang Berlapis Profesional -->
+  <!-- Lapisan 1, 2, & 3: Architectural Grid, Dot Matrix & Soft Aurora Glow -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
     <div class="absolute inset-0 bg-arch-grid"></div>
     <div class="absolute inset-0 bg-dot-matrix"></div>
-    <div class="absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full bg-blue-800/10 dark:bg-blue-600/15 blur-[110px]"></div>
+    <div class="absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full bg-blue-800/10 dark:bg-blue-600/15 blur-[115px]"></div>
     <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-teal-600/10 dark:bg-teal-500/12 blur-[120px]"></div>
-    <div class="absolute bottom-0 left-1/3 w-[420px] h-[420px] rounded-full bg-indigo-500/8 dark:bg-indigo-600/10 blur-[110px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-indigo-500/8 dark:bg-indigo-600/10 blur-[115px]"></div>
   </div>
 
   <!-- Navbar Sticky -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#080E1E]/80 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#080E1E]/85 backdrop-blur-md">
     <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#profil" class="flex items-center gap-2.5">
+      <a href="#profil" class="flex items-center gap-2.5 shrink-0">
         <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm">SY</span>
-        <div class="leading-tight">
+        <div class="leading-tight text-left">
           <div class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-tight" id="navName">Sandi Yudha</div>
           <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Teknologi Informasi</div>
         </div>
@@ -97,7 +117,7 @@
         <a href="#kontak" class="hover:text-blue-700 dark:hover:text-blue-400 transition">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button id="themeToggle" title="Ganti Tema Terang/Gelap" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-600 transition">
           <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -161,7 +181,7 @@
 
       <!-- Kartu Ringkasan Eksekutif -->
       <aside class="lg:col-span-5">
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
           <div class="flex items-center gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-800">
             <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-xl flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
               SY
@@ -178,19 +198,19 @@
           <dl class="space-y-3 text-sm text-left">
             <div class="flex items-start justify-between gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Domisili</dt>
-              <dd class="font-medium text-slate-800 dark:text-slate-100 text-right" id="cardLocation"></dd>
+              <dd class="font-medium text-slate-800 dark:text-slate-100 text-left" id="cardLocation"></dd>
             </div>
             <div class="flex items-start justify-between gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Telepon</dt>
-              <dd class="font-mono text-[13px] font-medium text-slate-800 dark:text-slate-100 text-right" id="cardPhone"></dd>
+              <dd class="font-mono text-[13px] font-medium text-slate-800 dark:text-slate-100 text-left" id="cardPhone"></dd>
             </div>
             <div class="flex items-start justify-between gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Email</dt>
-              <dd class="font-medium text-blue-800 dark:text-blue-400 text-right break-all" id="cardEmail"></dd>
+              <dd class="font-medium text-blue-800 dark:text-blue-400 text-left break-all" id="cardEmail"></dd>
             </div>
             <div class="flex items-start justify-between gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Beasiswa</dt>
-              <dd class="font-medium text-teal-700 dark:text-teal-400 text-right">Penerima KIP-Kuliah</dd>
+              <dd class="font-medium text-teal-700 dark:text-teal-400 text-left">Penerima KIP-Kuliah</dd>
             </div>
           </dl>
         </div>
@@ -207,7 +227,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-7 space-y-5" id="experienceList"></div>
         <div class="lg:col-span-5 space-y-5">
-          <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5">
+          <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
             <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
               <span class="w-2 h-5 rounded-full bg-teal-600"></span>
               Riwayat Pendidikan
@@ -291,12 +311,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-5 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75]">
-            Silakan kirim pesan melalui formulir di samping untuk langsung terhubung via WhatsApp atau Email mengenai peluang magang, pekerjaan, maupun kolaborasi pengembangan sistem.
+            Silakan kirim pesan melalui formulir di samping untuk terhubung via WhatsApp atau Email. Jika nomor WhatsApp pengirim diisikan, pesan juga dapat diarahkan langsung ke nomor WhatsApp yang dimasukkan pengguna.
           </p>
           <div class="space-y-3 text-sm">
             <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
               <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
-              <div class="font-medium text-slate-900 dark:text-white mt-0.5" id="contactEmail"></div>
+              <div class="font-medium text-slate-900 dark:text-white mt-0.5 break-all" id="contactEmail"></div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
               <div class="text-xs text-slate-500 dark:text-slate-400">WhatsApp / Telepon</div>
@@ -316,20 +336,30 @@
               <input name="name" required type="text" placeholder="Nama Anda / Perusahaan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
             <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Tujuan / Pengguna (Opsional)</label>
+              <input name="wa_target" id="waTargetInput" type="tel" placeholder="Contoh: 081234567890 atau 6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Kosongkan untuk kirim ke WhatsApp Sandi, atau isi nomor agar langsung terhubung ke nomor tersebut.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
               <input name="email" required type="email" placeholder="nama@perusahaan.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subjek</label>
+              <input name="subject" required type="text" placeholder="Undangan Wawancara / Tawaran Proyek" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subjek</label>
-            <input name="subject" required type="text" placeholder="Undangan Wawancara / Tawaran Proyek" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-          </div>
+
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
             <textarea name="message" required rows="4" placeholder="Tuliskan detail pesan Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
           </div>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition shadow-sm">
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="waSubmitBtn" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition shadow-sm">
               Kirim via WhatsApp
             </button>
             <button type="button" onclick="sendViaEmail()" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition">
@@ -342,7 +372,7 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 text-left">
       <div>&copy; <span id="yearNow"></span> <span id="footerName">Sandi Yudha</span>. Seluruh hak cipta dilindungi.</div>
       <div class="font-mono">Portofolio &amp; CV Resmi • Jakarta Barat</div>
     </div>
@@ -570,7 +600,7 @@
   "experiences": [
     {
       "role": "Surveyor (Freelance)",
-      "company": "PT. Teleperformance Indonesia — Proyek TikTok",
+      "company": "PT. xyz",
       "period": "November 2025 – September 2026",
       "points": [
         "Mendatangi lokasi usaha atau titik lapangan yang telah ditentukan pada sistem aplikasi.",
@@ -774,7 +804,6 @@
       if (!path) return '';
       if (LOCAL_PREVIEW[path]) return LOCAL_PREVIEW[path];
       if (/^(https?:|blob:|data:)/i.test(path)) return path;
-      // Jika dibuka lokal (file://) atau Vercel sedang proses deploy, gambar langsung pakai raw GitHub agar pasti muncul
       if (location.protocol === 'file:') return getRawGhUrl(path);
       return path;
     }
@@ -850,7 +879,6 @@
     }
 
     async function loadInitialData() {
-      // Cek sesi login Sandi tersimpan di browser pemilik
       try {
         const saved = JSON.parse(localStorage.getItem('sy_gh_admin') || 'null');
         if (saved && saved.owner && saved.repo && saved.token) {
@@ -859,7 +887,6 @@
         }
       } catch (e) {}
 
-      // Jika Sandi sedang login, ambil data.json terbaru langsung dari GitHub API agar bebas cache CDN
       if (GH_CONFIG) {
         try {
           const dataRes = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/data.json?t=${Date.now()}`, {
@@ -876,7 +903,6 @@
         } catch (e) {}
       }
 
-      // Untuk pengunjung publik di Vercel
       if (location.protocol.startsWith('http')) {
         try {
           const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
@@ -992,7 +1018,6 @@
         </div>
       `).join('');
 
-      // Sertifikasi (Publik hanya melihat & mengunduh)
       document.getElementById('certificateList').innerHTML = (DATA.certificates || []).map(cert => {
         const hasFile = !!cert.file_url;
         const isImg = cert.file_type === 'image' || /\.(png|jpe?g|webp)$/i.test(cert.file_url || '');
@@ -1030,7 +1055,6 @@
         </article>`;
       }).join('');
 
-      // Dokumen & File Lainnya
       const docs = DATA.documents || [];
       document.getElementById('dokumenSection').classList.toggle('hidden', docs.length === 0);
       document.getElementById('documentList').innerHTML = docs.map(doc => {
@@ -1143,18 +1167,47 @@
       document.getElementById('cvModal').classList.replace('flex', 'hidden');
     }
 
-    // Kontak WhatsApp & Email
+    // Normalisasi nomor WA ke format internasional (contoh: 0896... -> 62896...)
+    function normalizeWaNumber(raw) {
+      let digits = String(raw || '').replace(/\D+/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+      }
+      return digits;
+    }
+
+    const waInputEl = document.getElementById('waTargetInput');
+    const waBtnEl = document.getElementById('waSubmitBtn');
+    function updateWaButtonLabel() {
+      const normalized = normalizeWaNumber(waInputEl.value);
+      waBtnEl.textContent = normalized ? `Kirim ke WA (${normalized})` : 'Kirim via WhatsApp';
+    }
+    waInputEl.addEventListener('input', updateWaButtonLabel);
+
+    // Kontak WhatsApp: langsung ke nomor pengguna bila diisi, atau ke WA Sandi jika kosong
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const text = `Halo Sandi, saya ${fd.get('name')} (${fd.get('email')}).\n\nSubjek: ${fd.get('subject')}\nPesan:\n${fd.get('message')}`;
-      window.open(`https://wa.me/${DATA.profile.whatsappNumber || '6289681247609'}?text=${encodeURIComponent(text)}`, '_blank');
+      const userEnteredWa = normalizeWaNumber(fd.get('wa_target'));
+      const fallbackSandiWa = normalizeWaNumber(DATA.profile.whatsappNumber) || '6289681247609';
+      const targetWa = userEnteredWa || fallbackSandiWa;
+
+      const text = userEnteredWa
+        ? `Halo ${fd.get('name')}, berikut detail pesan terkait "${fd.get('subject')}" (Email: ${fd.get('email')}):\n\n${fd.get('message')}`
+        : `Halo Sandi, saya ${fd.get('name')} (${fd.get('email')}).\n\nSubjek: ${fd.get('subject')}\nPesan:\n${fd.get('message')}`;
+
+      window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
+
     function sendViaEmail() {
       const form = document.getElementById('contactForm');
       if (!form.reportValidity()) return;
       const fd = new FormData(form);
-      const body = `Nama: ${fd.get('name')}\nEmail: ${fd.get('email')}\n\n${fd.get('message')}`;
+      const waLine = normalizeWaNumber(fd.get('wa_target')) ? `\nNomor WA: ${normalizeWaNumber(fd.get('wa_target'))}` : '';
+      const body = `Nama: ${fd.get('name')}\nEmail: ${fd.get('email')}${waLine}\n\n${fd.get('message')}`;
       window.location.href = `mailto:${DATA.profile.email}?subject=${encodeURIComponent(fd.get('subject'))}&body=${encodeURIComponent(body)}`;
     }
 
@@ -1251,14 +1304,13 @@
       return { path: repoPath, type: fileType, name: file.name };
     }
 
-    // PANEL SANDI MODAL & AUTH
     function openSandiModal() {
       document.getElementById('sandiModal').classList.replace('hidden', 'flex');
       document.getElementById('loginErrorBox').classList.add('hidden');
       syncSandiUI();
     }
     function closeSandiModal() {
-      document.getElementById('sandiModal').classList.replace('flex', 'hidden');
+      document.getElementById('sandiModal').classList.replace('hidden', 'flex');
     }
     function syncSandiUI() {
       const loggedIn = !!GH_CONFIG;
@@ -1316,7 +1368,6 @@
 
         GH_CONFIG = { owner, repo, token, branch: info.default_branch || 'main' };
 
-        // Ambil data.json terbaru langsung dari GitHub jika sudah ada
         const dataRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data.json?ref=${encodeURIComponent(GH_CONFIG.branch)}&t=${Date.now()}`, {
           headers: ghReadHeaders()
         });
@@ -1327,7 +1378,6 @@
           }
         }
 
-        // Uji tulis langsung ke data.json agar 100% yakin token punya hak write sebelum masuk dashboard
         await syncDataJsonToGithub('Verifikasi koneksi Panel Sandi Yudha');
 
         if (document.getElementById('rememberTokenChk').checked) {
@@ -1414,7 +1464,6 @@
       });
     }
 
-    // HANDLER UPLOAD & HAPUS CV
     async function handleUploadCv() {
       const file = document.getElementById('inputCvPdf').files[0];
       if (!file) return setBanner('Pilih file CV terlebih dahulu sebelum menekan tombol Upload.', 'error');
@@ -1447,7 +1496,6 @@
       }
     }
 
-    // HANDLER UPLOAD & HAPUS FOTO PROFIL
     async function handleUploadPhoto() {
       const file = document.getElementById('inputPhotoImg').files[0];
       if (!file) return setBanner('Pilih foto PNG/JPG terlebih dahulu.', 'error');
@@ -1478,7 +1526,6 @@
       }
     }
 
-    // HANDLER UPLOAD & HAPUS FILE SERTIFIKAT
     async function handleUploadCertFile(certId, inputEl) {
       const file = inputEl.files[0];
       if (!file) return;
@@ -1517,7 +1564,6 @@
       }
     }
 
-    // TAMBAH SERTIFIKAT BARU
     document.getElementById('addCertForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -1559,7 +1605,6 @@
       }
     }
 
-    // TAMBAH & HAPUS DOKUMEN / FILE LAINNYA
     document.getElementById('addDocForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -1601,7 +1646,6 @@
       }
     }
 
-    // TAMBAH / HAPUS PROYEK & EDIT PROFIL
     document.getElementById('addProjectForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
