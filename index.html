@@ -24,97 +24,75 @@
     };
   </script>
   <style>
-    /* Lapisan 1: Architectural Grid halus */
-    .bg-arch-grid {
-      background-size: 48px 48px;
+    /* Latar Belakang Mode Terang: Slate lembut dengan radial halus profesional */
+    .bg-executive {
+      background-color: #F4F6FA;
       background-image:
-        linear-gradient(to right, rgba(30, 58, 138, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 58, 138, 0.05) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 88% 68% at 50% 15%, #000 52%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 88% 68% at 50% 15%, #000 52%, transparent 100%);
+        radial-gradient(at 0% 0%, rgba(30, 64, 175, 0.07) 0px, transparent 52%),
+        radial-gradient(at 100% 18%, rgba(13, 148, 136, 0.06) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(71, 85, 105, 0.05) 0px, transparent 55%);
     }
-    .dark .bg-arch-grid {
+    /* Latar Belakang Mode Gelap: Midnight Navy dengan pencahayaan atmosferik halus */
+    .dark .bg-executive {
+      background-color: #070B14;
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 20%, rgba(20, 184, 166, 0.10) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(30, 41, 59, 0.35) 0px, transparent 55%);
     }
 
-    /* Lapisan 2: Dot Matrix berjarak 24px */
-    .bg-dot-matrix {
-      background-size: 24px 24px;
-      background-image: radial-gradient(rgba(15, 118, 110, 0.14) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 78% 78% at 50% 42%, #000 28%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 42%, #000 28%, transparent 100%);
+    /* Pola garis tipis struktural */
+    .bg-subtle-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);
     }
-    .dark .bg-dot-matrix {
-      background-image: radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
+    .dark .bg-subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
     }
 
-    /* Permukaan kartu bersih dengan kontras terjaga */
+    /* Permukaan kartu profesional */
     .card-surface {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
     .dark .card-surface {
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.78);
     }
     .card-surface:hover {
-      border-color: rgba(29, 78, 216, 0.35);
-      box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.16);
+      border-color: rgba(30, 64, 175, 0.28);
+      box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.14);
     }
     .dark .card-surface:hover {
-      border-color: rgba(96, 165, 250, 0.35);
-      box-shadow: 0 12px 28px -14px rgba(2, 6, 23, 0.72);
+      border-color: rgba(96, 165, 250, 0.30);
+      box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.65);
     }
 
-    /* Tipografi rata kiri konsisten di seluruh area konten */
-    main, section, article, aside, form, #cvPrintSheet {
+    main, section, article, aside, form {
       text-align: left;
-    }
-
-    @media print {
-      body { background: #ffffff !important; }
-      body > *:not(#printHost) { display: none !important; }
-      #printHost {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #ffffff !important;
-      }
-      #cvPrintSheet {
-        max-width: 100% !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        color: #0f172a !important;
-        background: #ffffff !important;
-      }
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#080E1E] text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-blue-700 selection:text-white transition-colors duration-300">
+<body class="bg-executive text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-blue-700 selection:text-white transition-colors duration-300 min-h-screen overflow-x-hidden">
 
-  <!-- Lapisan 1, 2, & 3: Architectural Grid, Dot Matrix & Soft Aurora Glow -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute inset-0 bg-arch-grid"></div>
-    <div class="absolute inset-0 bg-dot-matrix"></div>
-    <div class="absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full bg-blue-800/10 dark:bg-blue-600/15 blur-[115px]"></div>
-    <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-teal-600/10 dark:bg-teal-500/12 blur-[120px]"></div>
-    <div class="absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-indigo-500/8 dark:bg-indigo-600/10 blur-[115px]"></div>
-  </div>
+  <!-- Lapisan Pola Latar Belakang -->
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-subtle-grid"></div>
 
   <!-- Navbar Sticky -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#080E1E]/85 backdrop-blur-md">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#profil" class="flex items-center gap-2.5 shrink-0">
-        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm">SY</span>
-        <div class="leading-tight text-left">
-          <div class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-tight" id="navName">Sandi Yudha</div>
-          <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Teknologi Informasi</div>
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#070B14]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#profil" class="flex items-center gap-2.5 shrink-0 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shrink-0">SY</span>
+        <div class="leading-tight text-left truncate">
+          <div class="font-display font-bold text-slate-900 dark:text-white text-sm tracking-tight truncate" id="navName">Sandi Yudha</div>
+          <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">Teknologi Informasi</div>
         </div>
       </a>
 
@@ -129,70 +107,72 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="themeToggle" type="button" title="Ganti Tema Terang/Gelap" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-600 transition">
+        <button id="themeToggle" type="button" title="Ubah Tema Tampilan" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-600 transition">
           <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button type="button" onclick="openCvModal()" class="px-3 sm:px-3.5 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold tracking-wide transition shadow-sm whitespace-nowrap">
           Lihat CV
         </button>
-        <button type="button" onclick="openSandiModal()" title="Panel Sandi Yudha (Upload CV & File)" class="px-2.5 sm:px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" onclick="openSandiModal()" title="Panel Manajemen Pemilik" class="px-2.5 sm:px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span id="sandiNavLabel">Sandi</span>
         </button>
-        <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Navigasi" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080E1E]/95 px-5 py-3">
-      <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 text-left">
-        <a href="#profil" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Profil</a>
-        <a href="#pengalaman" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Pengalaman</a>
-        <a href="#proyek" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Proyek</a>
-        <a href="#organisasi" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Organisasi</a>
-        <a href="#sertifikasi" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Sertifikasi</a>
-        <a href="#keahlian" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Keahlian</a>
-        <a href="#kontak" onclick="toggleMobileMenu(false)" class="py-1 hover:text-blue-700">Kontak</a>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070B14]/95 px-4 py-3">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-x-5 text-xs font-medium text-slate-700 dark:text-slate-300 text-left">
+        <a href="#profil" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Profil</a>
+        <a href="#pengalaman" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Pengalaman</a>
+        <a href="#proyek" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Proyek</a>
+        <a href="#organisasi" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Organisasi</a>
+        <a href="#sertifikasi" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Sertifikasi</a>
+        <a href="#keahlian" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Keahlian</a>
+        <a href="#kontak" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Kontak</a>
       </div>
     </div>
   </header>
 
-  <!-- Konten Utama (Tampilan Publik — Hanya Lihat & Unduh) -->
-  <main class="max-w-[1120px] mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20">
+  <!-- Konten Utama -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-16 sm:space-y-20">
 
-    <!-- 1. HERO & PROFIL -->
-    <section id="profil" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-7 space-y-6 text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal-700/20 dark:border-teal-400/25 bg-teal-50/85 dark:bg-teal-950/45 text-teal-800 dark:text-teal-300 text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400 animate-pulse"></span>
+    <!-- HERO & PROFIL -->
+    <section id="profil" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal-700/20 dark:border-teal-400/25 bg-teal-50/90 dark:bg-teal-950/45 text-teal-800 dark:text-teal-300 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400"></span>
           Terbuka untuk Peluang Magang, Proyek IT &amp; Karier
         </div>
 
-        <div class="space-y-3">
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-slate-900 dark:text-white leading-[1.12]" id="heroName"></h1>
-          <p class="text-base sm:text-lg font-semibold text-blue-800 dark:text-blue-400 leading-snug max-w-[60ch]" id="heroRole"></p>
+        <div class="space-y-2.5">
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white leading-[1.15]" id="heroName"></h1>
+          <p class="text-sm sm:text-base lg:text-lg font-semibold text-blue-800 dark:text-blue-400 leading-snug max-w-[60ch]" id="heroRole"></p>
         </div>
 
-        <p class="text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.78] max-w-[65ch]" id="heroSummary"></p>
+        <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.78] max-w-[65ch]" id="heroSummary"></p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button type="button" onclick="openCvModal()" class="px-5 py-3 rounded-xl bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <button type="button" onclick="openCvModal()" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             Pratinjau &amp; Unduh CV
           </button>
-          <a href="#sertifikasi" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-700 dark:hover:border-blue-400 text-slate-800 dark:text-slate-100 text-sm font-semibold transition">
+          <a href="#sertifikasi" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-700 dark:hover:border-blue-400 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition">
             Lihat Sertifikat
           </a>
-          <a id="heroGithub" href="#" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 text-sm font-medium transition">
+          <a id="heroGithub" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 sm:py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium transition">
             GitHub
           </a>
         </div>
       </div>
 
-      <!-- Kartu Ringkasan Eksekutif -->
+      <!-- Kartu Ringkasan Profil -->
       <aside class="lg:col-span-5">
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
+        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
           <div class="flex items-center gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-800">
             <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-xl flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
               SY
@@ -206,78 +186,78 @@
             </div>
           </div>
 
-          <dl class="space-y-3 text-sm text-left">
-            <div class="flex items-start justify-between gap-4">
+          <dl class="space-y-3 text-xs sm:text-sm text-left">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Domisili</dt>
-              <dd class="font-medium text-slate-800 dark:text-slate-100 text-left" id="cardLocation"></dd>
+              <dd class="font-medium text-slate-800 dark:text-slate-100 sm:text-right" id="cardLocation"></dd>
             </div>
-            <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Telepon</dt>
-              <dd class="font-mono text-[13px] font-medium text-slate-800 dark:text-slate-100 text-left" id="cardPhone"></dd>
+              <dd class="font-mono text-[13px] font-medium text-slate-800 dark:text-slate-100 sm:text-right" id="cardPhone"></dd>
             </div>
-            <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Email</dt>
-              <dd class="font-medium text-blue-800 dark:text-blue-400 text-left break-all" id="cardEmail"></dd>
+              <dd class="font-medium text-blue-800 dark:text-blue-400 sm:text-right break-all" id="cardEmail"></dd>
             </div>
-            <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Beasiswa</dt>
-              <dd class="font-medium text-teal-700 dark:text-teal-400 text-left">Penerima KIP-Kuliah</dd>
+              <dd class="font-medium text-teal-700 dark:text-teal-400 sm:text-right">Penerima KIP-Kuliah</dd>
             </div>
           </dl>
         </div>
       </aside>
     </section>
 
-    <!-- 2. PENGALAMAN KERJA & PENDIDIKAN -->
-    <section id="pengalaman" class="scroll-mt-24 space-y-8">
+    <!-- PENGALAMAN KERJA & PENDIDIKAN -->
+    <section id="pengalaman" class="scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">01 — Riwayat Profesional &amp; Akademik</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Pengalaman Kerja &amp; Pendidikan</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Riwayat Profesional &amp; Akademik</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Pengalaman Kerja &amp; Pendidikan</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
         <div class="lg:col-span-7 space-y-5" id="experienceList"></div>
         <div class="lg:col-span-5 space-y-5">
-          <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
+          <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
             <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="w-2 h-5 rounded-full bg-teal-600"></span>
+              <span class="w-1.5 h-5 rounded-full bg-teal-600"></span>
               Riwayat Pendidikan
             </h3>
             <div class="space-y-5 divide-y divide-slate-200/80 dark:divide-slate-800" id="educationList"></div>
           </div>
-          <div class="card-surface rounded-2xl border border-teal-700/25 dark:border-teal-500/30 bg-teal-50/45 dark:bg-teal-950/25 p-6 shadow-sm text-left space-y-2.5" id="awardCard"></div>
+          <div class="card-surface rounded-2xl border border-teal-700/25 dark:border-teal-500/30 bg-teal-50/45 dark:bg-teal-950/25 p-5 sm:p-6 shadow-sm text-left space-y-2.5" id="awardCard"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. PROYEK PERKULIAHAN -->
-    <section id="proyek" class="scroll-mt-24 space-y-8">
+    <!-- PROYEK PERKULIAHAN -->
+    <section id="proyek" class="scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">02 — Portofolio Sistem</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Proyek Perkuliahan &amp; Pengembangan</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Portofolio Sistem</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Proyek Perkuliahan &amp; Pengembangan</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectList"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" id="projectList"></div>
     </section>
 
-    <!-- 4. ORGANISASI & KEPANITIAAN -->
-    <section id="organisasi" class="scroll-mt-24 space-y-8">
+    <!-- ORGANISASI & KEPANITIAAN -->
+    <section id="organisasi" class="scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">03 — Kepemimpinan &amp; Kontribusi Kampus</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Organisasi &amp; Kepanitiaan</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kepemimpinan &amp; Kontribusi Kampus</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Organisasi &amp; Kepanitiaan</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
           <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-blue-700"></span>
+            <span class="w-1.5 h-5 rounded-full bg-blue-700"></span>
             Pengalaman Organisasi
           </h3>
           <div class="space-y-5 divide-y divide-slate-200/80 dark:divide-slate-800" id="organizationList"></div>
         </div>
 
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
+        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
           <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-teal-600"></span>
+            <span class="w-1.5 h-5 rounded-full bg-teal-600"></span>
             Pengalaman Kepanitiaan
           </h3>
           <div class="space-y-5 divide-y divide-slate-200/80 dark:divide-slate-800" id="committeeList"></div>
@@ -285,44 +265,44 @@
       </div>
     </section>
 
-    <!-- 5. LISENSI & SERTIFIKASI -->
-    <section id="sertifikasi" class="scroll-mt-24 space-y-8">
+    <!-- LISENSI & SERTIFIKASI (HANYA MENAMPILKAN BERKAS HASIL UNGGAHAN) -->
+    <section id="sertifikasi" class="scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">04 — Kredensial &amp; Kompetensi</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Lisensi &amp; Sertifikasi</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kredensial &amp; Kompetensi</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Lisensi &amp; Sertifikasi</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="certificateList"></div>
+      <div id="certificateList"></div>
     </section>
 
-    <!-- 5B. DOKUMEN & LAMPIRAN PENDUKUNG (HANYA MUNCUL JIKA SANDI SUDAH UPLOAD FILE LAINNYA) -->
-    <section id="dokumenSection" class="hidden scroll-mt-24 space-y-8">
+    <!-- DOKUMEN & BERKAS PENDUKUNG (HANYA MUNCUL JIKA ADA BERKAS DIUNGGAH) -->
+    <section id="dokumenSection" class="hidden scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400 font-semibold">Lampiran Resmi</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Dokumen &amp; Berkas Pendukung</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400 font-semibold">Lampiran Resmi</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Dokumen &amp; Berkas Pendukung</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="documentList"></div>
     </section>
 
-    <!-- 6. KEMAMPUAN -->
-    <section id="keahlian" class="scroll-mt-24 space-y-8">
+    <!-- KEMAMPUAN -->
+    <section id="keahlian" class="scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">05 — Kompetensi</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Kemampuan Teknis &amp; Non-Teknis</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kompetensi</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Kemampuan Teknis &amp; Non-Teknis</h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="skillsGrid"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" id="skillsGrid"></div>
     </section>
 
-    <!-- 7. KONTAK -->
-    <section id="kontak" class="scroll-mt-24 space-y-8">
+    <!-- KONTAK -->
+    <section id="kontak" class="scroll-mt-24 space-y-6 sm:space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
-        <p class="font-mono text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">06 — Hubungi Saya</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Mari Berdiskusi &amp; Berkolaborasi</h2>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Hubungi Saya</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Kontak &amp; Kolaborasi</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-5 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-5 text-left">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div class="lg:col-span-5 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75]">
-            Silahkan kirim pesan melalui formulir di samping untuk terhubung via WhatsApp atau Email. Jika nomor WhatsApp diisikan, pesan akan diarahkan langsung ke nomor WhatsApp yang dimasukkan pengguna.
+            Formulir di samping digunakan untuk mengirimkan pesan secara langsung melalui layanan WhatsApp atau surat elektronik (Email).
           </p>
           <div class="space-y-3 text-sm">
             <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
@@ -340,33 +320,33 @@
           </div>
         </div>
 
-        <form id="contactForm" class="lg:col-span-7 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4 text-left">
+        <form id="contactForm" class="lg:col-span-7 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4 text-left">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
-              <input name="name" required type="text" placeholder="Nama Anda / Perusahaan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <input name="name" required type="text" placeholder="Nama lengkap atau instansi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Tujuan / Pengguna (Opsional)</label>
-              <input name="wa_target" id="waTargetInput" type="tel" placeholder="Contoh: 081234567890 atau 6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-600" />
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Kosongkan untuk kirim ke WhatsApp Sandi, atau isi nomor agar langsung terhubung ke nomor tersebut.</p>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Tujuan (Opsional)</label>
+              <input name="wa_target" id="waTargetInput" type="tel" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Jika dikosongkan, pesan diteruskan ke nomor WhatsApp pemilik portofolio.</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
-              <input name="email" required type="email" placeholder="Masukkan Email Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <input name="email" required type="email" placeholder="alamat@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subjek</label>
-              <input name="subject" required type="text" placeholder="Undangan Wawancara / Tawaran Proyek" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <input name="subject" required type="text" placeholder="Keperluan atau judul pesan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
-            <textarea name="message" required rows="4" placeholder="Tuliskan detail pesan Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            <textarea name="message" required rows="4" placeholder="Isi pesan Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -383,72 +363,64 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 text-left">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 text-left">
       <div>&copy; <span id="yearNow"></span> <span id="footerName">Sandi Yudha</span>. Seluruh hak cipta dilindungi.</div>
       <div class="font-mono">Portofolio &amp; CV Resmi • Jakarta Barat</div>
     </div>
   </footer>
 
-  <!-- Wadah khusus cetak CV agar hasil print bersih di semua browser -->
-  <div id="printHost" class="hidden"></div>
-
-  <!-- MODAL PRATINJAU FILE (PNG / JPG / PDF / DOC) UNTUK PUBLIK -->
-  <div id="fileViewerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+  <!-- MODAL PRATINJAU BERKAS (SERTIFIKAT / DOKUMEN) -->
+  <div id="fileViewerModal" onclick="if(event.target===this) closeFileViewer()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <h3 id="viewerTitle" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">Pratinjau Berkas</h3>
         <div class="flex items-center gap-2 shrink-0">
           <a id="viewerDownload" href="#" download class="px-3.5 py-1.5 rounded-lg bg-blue-800 text-white text-xs font-semibold hover:bg-blue-900 transition">Unduh Berkas</a>
-          <button type="button" onclick="closeFileViewer()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+          <button type="button" onclick="closeFileViewer()" aria-label="Tutup" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">✕</button>
         </div>
       </div>
-      <div id="viewerBody" class="p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[60vh]"></div>
+      <div id="viewerBody" class="p-3 sm:p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[58vh]"></div>
     </div>
   </div>
 
-  <!-- MODAL PRATINJAU CV A4 SIAP CETAK -->
-  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+  <!-- MODAL CV RESMI (HANYA MENAMPILKAN BERKAS CV HASIL UNGGAHAN) -->
+  <div id="cvModal" onclick="if(event.target===this) closeCvModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Pratinjau CV Formal (Format ATS)</h3>
-        <div class="flex items-center gap-2">
-          <a id="downloadUploadedCvBtn" href="#" target="_blank" download class="hidden px-3.5 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 transition">Buka / Unduh File CV Asli</a>
-          <button type="button" onclick="printCvSheet()" class="px-3.5 py-1.5 rounded-lg bg-blue-800 text-white text-xs font-semibold hover:bg-blue-900 transition">Cetak / Simpan PDF</button>
-          <button type="button" onclick="closeCvModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">Curriculum Vitae (CV)</h3>
+          <p id="cvFileSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="downloadUploadedCvBtn" href="#" target="_blank" download class="hidden px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unduh CV</a>
+          <button type="button" onclick="closeCvModal()" aria-label="Tutup" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">✕</button>
         </div>
       </div>
-      <div id="cvModalScroll" class="p-6 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex-1">
-        <div id="cvPrintSheet" class="bg-white text-slate-900 max-w-[780px] mx-auto p-8 sm:p-10 rounded-xl shadow-sm text-left space-y-5 text-[13px] leading-relaxed"></div>
-      </div>
+      <div id="cvViewerBody" class="p-4 sm:p-6 overflow-auto bg-slate-100 dark:bg-slate-950 flex-1 flex items-center justify-center min-h-[60vh]"></div>
     </div>
   </div>
 
-  <!-- MODAL PANEL SANDI YUDHA (KHUSUS PEMILIK — UPLOAD PERMANEN KE GITHUB -> AUTO-UPDATE VERCEL) -->
-  <div id="sandiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+  <!-- MODAL PANEL MANAJEMEN PEMILIK -->
+  <div id="sandiModal" onclick="if(event.target===this) closeSandiModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <div>
-          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Panel Sandi Yudha</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Hanya Sandi Yudha yang bisa login &amp; mengunggah file. Pengunjung publik hanya dapat melihat &amp; mengunduh.</p>
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Panel Manajemen Portofolio</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Pengelolaan berkas CV, foto profil, sertifikat, dokumen pendukung, dan biodata.</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="sandiLogoutBtn" type="button" onclick="sandiLogout()" class="hidden px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-50 dark:hover:bg-red-950/40">Keluar</button>
-          <button type="button" onclick="closeSandiModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="sandiLogoutBtn" type="button" onclick="sandiLogout()" class="hidden px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-50 dark:hover:bg-red-950/40 transition">Keluar</button>
+          <button type="button" onclick="closeSandiModal()" aria-label="Tutup Panel" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">✕</button>
         </div>
       </div>
 
-      <!-- LOGIN SANDI -->
-      <div id="sandiLoginView" class="p-6 sm:p-8 max-w-xl mx-auto w-full space-y-4 text-left overflow-y-auto">
+      <!-- AUTENTIKASI PEMILIK -->
+      <div id="sandiLoginView" class="p-5 sm:p-8 max-w-xl mx-auto w-full space-y-4 text-left overflow-y-auto">
         <div id="loginErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-xs text-red-700 dark:text-red-300 leading-relaxed font-medium"></div>
 
-        <div class="p-4 rounded-xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-xs text-slate-700 dark:text-slate-300 space-y-2 leading-relaxed">
-          <div class="font-semibold text-blue-900 dark:text-blue-300">Cara Masuk untuk Upload CV &amp; File:</div>
-          <ol class="list-decimal pl-4 space-y-1">
-            <li>Pastikan repository GitHub Anda sudah dibuat (misalnya <code class="font-mono">portofolio-cv</code>) dan sudah ada file awal di dalamnya.</li>
-            <li>Buat kunci akses di <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="underline font-semibold text-blue-800 dark:text-blue-400">GitHub Personal Access Token</a> → pilih repo Anda → bagian <strong>Permissions &rarr; Contents</strong> ubah ke <strong>Read and write</strong> → klik <strong>Generate token</strong>.</li>
-            <li>Tempel kode token tersebut (<code class="font-mono">github_pat_...</code>) pada kolom di bawah ini.</li>
-          </ol>
-        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Akses ini khusus untuk pemilik situs guna menyinkronkan berkas dan pembaruan data secara langsung ke repositori GitHub.
+        </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -456,127 +428,126 @@
             <input id="ghOwnerInput" type="text" value="SandiYudhaa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Repository GitHub</label>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Repositori</label>
             <input id="ghRepoInput" type="text" value="portofolio-cv" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">GitHub Personal Access Token (Rahasia Sandi)</label>
-          <input id="ghTokenInput" type="password" placeholder="Tempel github_pat_... atau ghp_... di sini" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Personal Access Token (Contents: Read &amp; Write)</label>
+          <input id="ghTokenInput" type="password" placeholder="github_pat_... atau ghp_..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
         <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
           <input id="rememberTokenChk" type="checkbox" checked class="rounded border-slate-300" />
-          Simpan sesi login di browser saya saja (tidak perlu isi token berulang kali)
+          Simpan sesi autentikasi pada peramban ini
         </label>
         <button id="loginSubmitBtn" type="button" onclick="sandiLogin()" class="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold transition">
-          Masuk sebagai Sandi
+          Masuk ke Panel
         </button>
       </div>
 
-      <!-- DASHBOARD UPLOAD SANDI -->
+      <!-- DASHBOARD MANAJEMEN -->
       <div id="sandiPanelView" class="hidden flex-1 flex flex-col overflow-hidden">
-        <div class="px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-semibold">
-          <button type="button" onclick="switchTab('cv_foto')" id="tabBtn-cv_foto" class="px-3.5 py-2 rounded-t-lg border-b-2 border-blue-700 text-blue-700 dark:text-blue-400">1. Upload CV &amp; Foto</button>
-          <button type="button" onclick="switchTab('sertifikat')" id="tabBtn-sertifikat" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">2. Upload Sertifikat</button>
-          <button type="button" onclick="switchTab('dokumen')" id="tabBtn-dokumen" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">3. File Lainnya</button>
-          <button type="button" onclick="switchTab('proyek')" id="tabBtn-proyek" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">4. Proyek &amp; Biodata</button>
+        <div class="px-5 sm:px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-semibold">
+          <button type="button" onclick="switchTab('cv_foto')" id="tabBtn-cv_foto" class="px-3.5 py-2 rounded-t-lg border-b-2 border-blue-700 text-blue-700 dark:text-blue-400">CV &amp; Foto Profil</button>
+          <button type="button" onclick="switchTab('sertifikat')" id="tabBtn-sertifikat" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">Sertifikat</button>
+          <button type="button" onclick="switchTab('dokumen')" id="tabBtn-dokumen" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">Dokumen Lainnya</button>
+          <button type="button" onclick="switchTab('proyek')" id="tabBtn-proyek" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">Proyek &amp; Biodata</button>
         </div>
 
-        <div class="p-6 overflow-y-auto flex-1 text-left space-y-6">
+        <div class="p-5 sm:p-6 overflow-y-auto flex-1 text-left space-y-6">
           <div id="uploadStatusBanner" class="hidden p-3.5 rounded-xl border text-xs font-medium leading-relaxed"></div>
 
-          <!-- TAB 1: UPLOAD CV & FOTO PROFIL -->
+          <!-- TAB 1: CV & FOTO PROFIL -->
           <div id="tab-cv_foto" class="space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Upload File CV Asli (PDF / Gambar / DOCX)</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 break-all" id="currentCvInfo">Belum ada file CV terunggah.</p>
+                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Berkas CV (PDF / Gambar / DOCX)</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 break-all" id="currentCvInfo">Belum ada berkas CV terunggah.</p>
                 <input type="file" id="inputCvPdf" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-50 file:text-teal-800 file:font-semibold" />
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="handleUploadCv()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">Upload File CV</button>
+                  <button type="button" onclick="handleUploadCv()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">Unggah CV</button>
                   <button id="removeCvBtn" type="button" onclick="handleRemoveCv()" class="hidden px-3 py-2 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus CV</button>
                 </div>
               </div>
 
               <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Upload Foto Profil (PNG / JPG)</div>
+                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Foto Profil (PNG / JPG / WEBP)</div>
                 <p class="text-xs text-slate-500 dark:text-slate-400 break-all" id="currentPhotoInfo">Belum ada foto profil terunggah.</p>
                 <input type="file" id="inputPhotoImg" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-800 file:font-semibold" />
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="handleUploadPhoto()" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Upload Foto Profil</button>
+                  <button type="button" onclick="handleUploadPhoto()" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unggah Foto</button>
                   <button id="removePhotoBtn" type="button" onclick="handleRemovePhoto()" class="hidden px-3 py-2 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus Foto</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 2: UPLOAD SERTIFIKAT (PNG / JPG / PDF) -->
+          <!-- TAB 2: SERTIFIKAT -->
           <div id="tab-sertifikat" class="hidden space-y-6">
             <div id="sandiCertList" class="space-y-3"></div>
             <form id="addCertForm" class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="font-display font-bold text-sm text-slate-900 dark:text-white">+ Tambah Sertifikat Baru (Sekaligus Upload File)</div>
+              <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Tambah Sertifikat Baru</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input name="title" required placeholder="Nama Sertifikat" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="issuer" placeholder="Penerbit (mis. Cisco / Dicoding)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="date" placeholder="Bulan & Tahun (mis. Des 2026)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="issuer" placeholder="Lembaga Penerbit" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="date" placeholder="Bulan & Tahun" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
               </div>
-              <textarea name="desc" rows="2" placeholder="Deskripsi singkat sertifikat..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
+              <textarea name="desc" rows="2" placeholder="Deskripsi singkat sertifikat" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
               <div>
-                <label class="block text-xs text-slate-500 mb-1">Berkas Sertifikat (PNG / JPG / PDF — Opsional)</label>
+                <label class="block text-xs text-slate-500 mb-1">Berkas Sertifikat (PNG / JPG / PDF)</label>
                 <input type="file" id="newCertFile" accept=".png,.jpg,.jpeg,.webp,.pdf" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-800 file:font-semibold" />
               </div>
-              <button type="submit" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold">Simpan &amp; Upload Sertifikat</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold">Simpan Sertifikat</button>
             </form>
           </div>
 
-          <!-- TAB 3: UPLOAD FILE LAINNYA (TRANSKRIP, SURAT MAGANG, PORTOFOLIO PDF/GAMBAR) -->
+          <!-- TAB 3: DOKUMEN LAINNYA -->
           <div id="tab-dokumen" class="hidden space-y-6">
             <div id="sandiDocList" class="space-y-3"></div>
             <form id="addDocForm" class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="font-display font-bold text-sm text-slate-900 dark:text-white">+ Upload Dokumen / File Lainnya (PDF, PNG, JPG, DOCX)</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Contoh: Transkrip Nilai, Surat Keterangan Magang, Katalog Desain, atau Portofolio PDF. Publik hanya bisa melihat dan mengunduhnya.</p>
+              <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Unggah Dokumen Pendukung</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input name="title" required placeholder="Judul Dokumen (mis. Transkrip Nilai Semester 7)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="category" placeholder="Kategori (mis. Akademik / Surat / Portofolio)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="title" required placeholder="Judul Dokumen" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="category" placeholder="Kategori Dokumen" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
               </div>
-              <textarea name="desc" rows="2" placeholder="Keterangan singkat file..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
+              <textarea name="desc" rows="2" placeholder="Keterangan singkat dokumen" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
               <input type="file" id="newDocFile" required accept=".png,.jpg,.jpeg,.webp,.pdf,.doc,.docx" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-50 file:text-teal-800 file:font-semibold" />
-              <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold">Upload File ke Web</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold">Unggah Dokumen</button>
             </form>
           </div>
 
-          <!-- TAB 4: PROYEK & EDIT PROFIL -->
+          <!-- TAB 4: PROYEK & BIODATA -->
           <div id="tab-proyek" class="hidden space-y-6">
             <div class="space-y-3">
               <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Daftar Proyek</div>
               <div id="sandiProjectList" class="space-y-2.5"></div>
             </div>
             <form id="addProjectForm" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="font-semibold text-sm text-slate-900 dark:text-white">+ Tambah Proyek Baru</div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">Tambah Proyek Baru</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input name="title" required placeholder="Judul Proyek" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="category" placeholder="Kategori (Web / IoT)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="period" placeholder="Waktu (mis. Des 2026)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="category" placeholder="Kategori" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="period" placeholder="Periode" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input name="tech" placeholder="Teknologi (pisahkan koma: Laravel, MySQL)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="repo" placeholder="URL GitHub Repository" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="tech" placeholder="Teknologi (pisahkan dengan koma)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="repo" placeholder="Tautan Repositori GitHub" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
               </div>
-              <textarea name="summary" rows="2" placeholder="Ringkasan proyek..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
-              <textarea name="highlights" rows="3" placeholder="Poin fitur (1 baris per poin)..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
+              <textarea name="summary" rows="2" placeholder="Ringkasan proyek" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
+              <textarea name="highlights" rows="3" placeholder="Poin fitur utama (satu baris per poin)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
               <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-blue-600 text-white text-xs font-semibold">Simpan Proyek</button>
             </form>
 
             <form id="editProfileForm" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="font-semibold text-sm text-slate-900 dark:text-white">Edit Biodata Profil</div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">Pembaruan Biodata</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input name="name" placeholder="Nama" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="name" placeholder="Nama Lengkap" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
                 <input name="gpa" placeholder="IPK" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="role" placeholder="Headline" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="phone" placeholder="No HP" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="email" placeholder="Email" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="location" placeholder="Alamat" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="github" placeholder="URL GitHub" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="role" placeholder="Peran / Keahlian Utama" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="phone" placeholder="Nomor Telepon" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="email" placeholder="Alamat Email" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="location" placeholder="Domisili" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="github" placeholder="Tautan GitHub" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
               </div>
               <textarea name="summary" rows="3" placeholder="Ringkasan Profil" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
               <button type="submit" class="px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-semibold">Simpan Biodata</button>
@@ -587,7 +558,7 @@
     </div>
   </div>
 
-  <!-- Toast Notifikasi -->
+  <!-- Notifikasi Singkat -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-xs font-semibold shadow-xl max-w-sm"></div>
 
   <script>
@@ -607,14 +578,14 @@
     "github": "https://github.com/SandiYudhaa",
     "gpa": "3.46 / 4.00",
     "summary": "Saya adalah mahasiswa aktif (Semester 7) Program Studi Teknologi Informasi Universitas Darma Persada yang memiliki minat di bidang pengembangan sistem serta inovasi teknologi. Dengan dasar pengetahuan teknis yang kuat dan semangat untuk terus belajar, saya siap untuk berkontribusi secara aktif dalam proyek-proyek strategis melalui penerapan solusi teknologi yang kreatif dan terukur.",
-    "photo_url": "",
-    "cv_url": "",
-    "cv_name": ""
+    "photo_url": "assets/uploads/foto_71369_1797351515253.jpg",
+    "cv_url": "assets/uploads/cv_CV-Sandi_Yudha_1797351204690.pdf",
+    "cv_name": "CV-Sandi_Yudha.pdf"
   },
   "experiences": [
     {
       "role": "Surveyor (Freelance)",
-      "company": "PT. xyz",
+      "company": "PT. XYZ",
       "period": "November 2025 – September 2026",
       "points": [
         "Mendatangi lokasi usaha atau titik lapangan yang telah ditentukan pada sistem aplikasi.",
@@ -744,9 +715,9 @@
       "issuer": "Data Science Certification",
       "date": "Mei 2026",
       "desc": "Menyelesaikan konsep dasar statistik, analisis eksploratif data, serta penerapan machine learning untuk menggali wawasan dan solusi berbasis data.",
-      "file_url": "",
-      "file_type": "",
-      "file_name": ""
+      "file_url": "assets/uploads/cert_Introduction_to_Data_Science_certificate_1797351354315.pdf",
+      "file_type": "pdf",
+      "file_name": "Introduction_to_Data_Science_certificate_riochristian36-gmail-com_9fd5f8e3-180e-49e5-821f-9f995d9d80e7.pdf"
     },
     {
       "id": "cert_ds101",
@@ -804,8 +775,8 @@
 };
 
     let DATA = structuredClone(DEFAULT_DATA);
-    let GH_CONFIG = null; // { owner, repo, token, branch }
-    const LOCAL_PREVIEW = {}; // preview instan sebelum Vercel selesai redeploy
+    let GH_CONFIG = null;
+    const LOCAL_PREVIEW = {};
 
     const esc = (s = '') => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const escAttr = (s = '') => esc(s).replace(/`/g, '&#96;');
@@ -888,7 +859,7 @@
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result).split(',')[1]);
-        reader.onerror = () => reject(new Error('Gagal membaca file dari perangkat.'));
+        reader.onerror = () => reject(new Error('Gagal membaca berkas dari perangkat.'));
         reader.readAsDataURL(file);
       });
     }
@@ -972,15 +943,15 @@
         : 'SY';
 
       document.getElementById('experienceList').innerHTML = (DATA.experiences || []).map(e => `
-        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm text-left space-y-3">
+        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm text-left space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">${esc(e.role)}</h3>
-              <p class="text-sm font-medium text-blue-800 dark:text-blue-400">${esc(e.company)}</p>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">${esc(e.role)}</h3>
+              <p class="text-xs sm:text-sm font-medium text-blue-800 dark:text-blue-400">${esc(e.company)}</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-xs">${esc(e.period)}</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] sm:text-xs">${esc(e.period)}</span>
           </div>
-          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 leading-[1.7] max-w-[65ch]">
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.7] max-w-[65ch]">
             ${(e.points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}
           </ul>
         </article>
@@ -1007,15 +978,15 @@
       `;
 
       document.getElementById('projectList').innerHTML = (DATA.projects || []).map(pr => `
-        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-5 text-left">
+        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5 text-left">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">${esc(pr.category)}</span>
               <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${esc(pr.period)}</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">${esc(pr.title)}</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[65ch]">${esc(pr.summary)}</p>
-            <ul class="list-disc pl-5 space-y-1 text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68]">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${esc(pr.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[65ch]">${esc(pr.summary)}</p>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68]">
               ${(pr.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}
             </ul>
           </div>
@@ -1023,7 +994,7 @@
             <div class="flex flex-wrap gap-1.5">
               ${(pr.tech || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 font-mono text-[11px] font-medium">${esc(t)}</span>`).join('')}
             </div>
-            ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline">Repository &rarr;</a>` : ''}
+            ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline">Repositori &rarr;</a>` : ''}
           </div>
         </article>
       `).join('');
@@ -1035,7 +1006,7 @@
             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(o.period)}</span>
           </div>
           <div class="text-xs font-medium text-blue-800 dark:text-blue-400">${esc(o.org)}</div>
-          <p class="text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(o.desc)}</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(o.desc)}</p>
         </div>
       `).join('');
 
@@ -1046,49 +1017,58 @@
             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(c.period)}</span>
           </div>
           <div class="text-xs font-medium text-teal-700 dark:text-teal-400">${esc(c.event)}</div>
-          <p class="text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(c.desc)}</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(c.desc)}</p>
         </div>
       `).join('');
 
-      document.getElementById('certificateList').innerHTML = (DATA.certificates || []).map(cert => {
-        const hasFile = !!cert.file_url;
-        const isImg = cert.file_type === 'image' || /\.(png|jpe?g|webp)$/i.test(cert.file_url || '');
-        const isPdf = cert.file_type === 'pdf' || /\.pdf$/i.test(cert.file_url || '');
-        const url = resolveUrl(cert.file_url);
-        const typeStr = isImg ? 'image' : (isPdf ? 'pdf' : 'doc');
-        return `
-        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4 text-left">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs font-semibold text-blue-800 dark:text-blue-400">${esc(cert.date)}</span>
-              ${hasFile
-                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPdf ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'}">${isPdf ? 'Dokumen PDF' : 'Gambar Sertifikat'}</span>`
-                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Terverifikasi di CV</span>`
-              }
-            </div>
-            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${esc(cert.title)}</h3>
-            <p class="text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.72] max-w-[65ch]">${esc(cert.desc)}</p>
-            ${hasFile && isImg ? `
-              <div class="pt-2">
-                <img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(cert.file_url)}')" alt="${escAttr(cert.title)}" onclick="openFileViewer('${escAttr(cert.title)}', '${escAttr(cert.file_url)}', 'image')" class="w-full h-44 object-cover rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-95 transition" />
-              </div>
-            ` : ''}
+      // SERTIFIKASI: Hanya menampilkan sertifikat yang memiliki berkas unggahan
+      const uploadedCerts = (DATA.certificates || []).filter(c => Boolean(c.file_url));
+      const certContainer = document.getElementById('certificateList');
+      if (uploadedCerts.length === 0) {
+        certContainer.className = '';
+        certContainer.innerHTML = `
+          <div class="card-surface rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-1.5">
+            <p class="font-display font-semibold text-sm text-slate-700 dark:text-slate-300">Data sertifikat tidak ditemukan</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Belum ada berkas sertifikat yang diunggah.</p>
           </div>
-          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs text-slate-500 dark:text-slate-400">${esc(cert.issuer)}</span>
-            ${hasFile ? `
+        `;
+      } else {
+        certContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6';
+        certContainer.innerHTML = uploadedCerts.map(cert => {
+          const isImg = cert.file_type === 'image' || /\.(png|jpe?g|webp)$/i.test(cert.file_url || '');
+          const isPdf = cert.file_type === 'pdf' || /\.pdf$/i.test(cert.file_url || '');
+          const url = resolveUrl(cert.file_url);
+          const typeStr = isImg ? 'image' : (isPdf ? 'pdf' : 'doc');
+          return `
+          <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4 text-left">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-blue-800 dark:text-blue-400">${esc(cert.date)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPdf ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'}">${isPdf ? 'Dokumen PDF' : 'Gambar'}</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${esc(cert.title)}</h3>
+              <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.72] max-w-[65ch]">${esc(cert.desc)}</p>
+              ${isImg ? `
+                <div class="pt-2">
+                  <img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(cert.file_url)}')" alt="${escAttr(cert.title)}" onclick="openFileViewer('${escAttr(cert.title)}', '${escAttr(cert.file_url)}', 'image')" class="w-full h-44 object-cover rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-95 transition" />
+                </div>
+              ` : ''}
+            </div>
+            <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-500 dark:text-slate-400">${esc(cert.issuer)}</span>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="openFileViewer('${escAttr(cert.title)}', '${escAttr(cert.file_url)}', '${typeStr}')" class="px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 text-white text-xs font-semibold transition">
-                  ${isPdf ? 'Buka PDF' : 'Lihat Sertifikat'}
+                  ${isPdf ? 'Lihat PDF' : 'Lihat Sertifikat'}
                 </button>
                 <a href="${escAttr(url)}" download class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-blue-600 transition">Unduh</a>
               </div>
-            ` : `<span class="text-[11px] font-mono text-slate-400">Tercantum di CV</span>`}
-          </div>
-        </article>`;
-      }).join('');
+            </div>
+          </article>`;
+        }).join('');
+      }
 
-      const docs = DATA.documents || [];
+      // DOKUMEN PENDUKUNG: Hanya tampil jika ada berkas diunggah
+      const docs = (DATA.documents || []).filter(d => Boolean(d.file_url));
       document.getElementById('dokumenSection').classList.toggle('hidden', docs.length === 0);
       document.getElementById('documentList').innerHTML = docs.map(doc => {
         const isImg = doc.file_type === 'image' || /\.(png|jpe?g|webp)$/i.test(doc.file_url || '');
@@ -1102,10 +1082,10 @@
               <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono uppercase">${isPdf ? 'PDF' : (isImg ? 'GAMBAR' : 'DOKUMEN')}</span>
             </div>
             <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${esc(doc.title)}</h3>
-            ${doc.desc ? `<p class="text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(doc.desc)}</p>` : ''}
+            ${doc.desc ? `<p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7]">${esc(doc.desc)}</p>` : ''}
           </div>
           <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-400 truncate max-w-[200px]">${esc(doc.file_name || '')}</span>
+            <span class="text-xs text-slate-400 truncate max-w-[180px]">${esc(doc.file_name || '')}</span>
             <div class="flex items-center gap-2 shrink-0">
               ${(isImg || isPdf) ? `<button type="button" onclick="openFileViewer('${escAttr(doc.title)}', '${escAttr(doc.file_url)}', '${isImg ? 'image' : 'pdf'}')" class="px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold">Lihat</button>` : ''}
               <a href="${escAttr(url)}" download class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold">Unduh</a>
@@ -1137,86 +1117,69 @@
       } else if (fileType === 'image') {
         body.innerHTML = `<img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(origPath)}')" alt="${escAttr(title)}" class="max-h-[75vh] max-w-full rounded-lg shadow-md object-contain" />`;
       } else {
-        body.innerHTML = `<div class="text-center space-y-3 p-6"><p class="text-sm text-slate-600 dark:text-slate-300">Berkas dokumen siap diunduh.</p><a href="${escAttr(url)}" download class="inline-block px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-semibold">Unduh Sekarang</a></div>`;
+        body.innerHTML = `<div class="text-center space-y-3 p-6"><p class="text-sm text-slate-600 dark:text-slate-300">Berkas siap diunduh.</p><a href="${escAttr(url)}" download class="inline-block px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-semibold">Unduh Berkas</a></div>`;
       }
       document.getElementById('fileViewerModal').classList.replace('hidden', 'flex');
     }
     function closeFileViewer() {
-      document.getElementById('fileViewerModal').classList.replace('flex', 'hidden');
+      const m = document.getElementById('fileViewerModal');
+      m.classList.remove('flex');
+      m.classList.add('hidden');
     }
 
-    // Modal CV A4
-    function buildCvSheetHtml() {
-      const p = DATA.profile;
-      return `
-        <div class="border-b-2 border-slate-900 pb-3">
-          <h1 class="text-2xl font-extrabold uppercase tracking-wide">${esc(p.name)}</h1>
-          <p class="text-xs text-slate-600 mt-1">${esc(p.location)} &bull; ${esc(p.phone)} &bull; ${esc(p.email)} &bull; ${esc(p.github)}</p>
-        </div>
-        <div>
-          <h2 class="font-bold uppercase text-xs tracking-wider text-blue-900 border-b border-slate-300 pb-1 mb-1.5">Ringkasan</h2>
-          <p>${esc(p.summary)}</p>
-        </div>
-        <div>
-          <h2 class="font-bold uppercase text-xs tracking-wider text-blue-900 border-b border-slate-300 pb-1 mb-2">Pengalaman Kerja</h2>
-          ${(DATA.experiences || []).map(e => `
-            <div class="mb-2.5">
-              <div class="flex flex-wrap justify-between gap-2 font-bold"><span>${esc(e.role)} — ${esc(e.company)}</span><span class="font-normal text-slate-600">${esc(e.period)}</span></div>
-              <ul class="list-disc pl-5 mt-1">${(e.points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
-            </div>
-          `).join('')}
-        </div>
-        <div>
-          <h2 class="font-bold uppercase text-xs tracking-wider text-blue-900 border-b border-slate-300 pb-1 mb-2">Pendidikan</h2>
-          ${(DATA.education || []).map(ed => `
-            <div class="flex flex-wrap justify-between gap-2 mb-1"><span><strong>${esc(ed.institution)}</strong> — ${esc(ed.degree)} (${esc(ed.score)})</span><span class="text-slate-600">${esc(ed.period)}</span></div>
-          `).join('')}
-        </div>
-        <div>
-          <h2 class="font-bold uppercase text-xs tracking-wider text-blue-900 border-b border-slate-300 pb-1 mb-2">Proyek Perkuliahan</h2>
-          ${(DATA.projects || []).map(pr => `
-            <div class="mb-2">
-              <div class="flex flex-wrap justify-between gap-2 font-bold"><span>${esc(pr.title)} (${esc(pr.category)})</span><span class="font-normal text-slate-600">${esc(pr.period)}</span></div>
-              <p>${esc(pr.summary)}</p>
-            </div>
-          `).join('')}
-        </div>
-        <div>
-          <h2 class="font-bold uppercase text-xs tracking-wider text-blue-900 border-b border-slate-300 pb-1 mb-2">Lisensi &amp; Sertifikasi</h2>
-          <ul class="list-disc pl-5">${(DATA.certificates || []).map(c => `<li><strong>${esc(c.title)}</strong> (${esc(c.date)})</li>`).join('')}</ul>
-        </div>
-      `;
-    }
-
+    // Modal CV: Hanya menampilkan berkas CV hasil unggahan pemilik
     function openCvModal() {
       const p = DATA.profile;
       const dlBtn = document.getElementById('downloadUploadedCvBtn');
-      if (p.cv_url) {
-        dlBtn.href = resolveUrl(p.cv_url);
-        dlBtn.classList.remove('hidden');
-      } else {
+      const subtitle = document.getElementById('cvFileSubtitle');
+      const body = document.getElementById('cvViewerBody');
+
+      if (!p.cv_url) {
         dlBtn.classList.add('hidden');
+        subtitle.textContent = 'Belum tersedia';
+        body.innerHTML = `
+          <div class="text-center space-y-2 p-8 max-w-md">
+            <div class="w-12 h-12 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <p class="font-display font-bold text-sm text-slate-800 dark:text-slate-200">Data CV tidak ditemukan</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Berkas Curriculum Vitae belum diunggah oleh pemilik portofolio.</p>
+          </div>
+        `;
+      } else {
+        const url = resolveUrl(p.cv_url);
+        const isPdf = /\.pdf$/i.test(p.cv_url);
+        const isImg = /\.(png|jpe?g|webp)$/i.test(p.cv_url);
+
+        dlBtn.href = url;
+        dlBtn.classList.remove('hidden');
+        subtitle.textContent = p.cv_name || p.cv_url;
+
+        if (isPdf) {
+          body.innerHTML = `<iframe src="${escAttr(url)}" class="w-full h-[74vh] rounded-lg bg-white border-0 shadow-sm"></iframe>`;
+        } else if (isImg) {
+          body.innerHTML = `<img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(p.cv_url)}')" alt="CV ${escAttr(p.name)}" class="max-h-[75vh] max-w-full rounded-lg shadow-md object-contain" />`;
+        } else {
+          body.innerHTML = `
+            <div class="text-center space-y-3 p-8">
+              <p class="font-display font-semibold text-sm text-slate-800 dark:text-slate-200">${esc(p.cv_name || 'Curriculum Vitae')}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Pratinjau tidak tersedia untuk format ini. Gunakan tombol unduh untuk membuka berkas.</p>
+              <a href="${escAttr(url)}" download class="inline-block px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unduh Berkas CV</a>
+            </div>
+          `;
+        }
       }
-      document.getElementById('cvPrintSheet').innerHTML = buildCvSheetHtml();
+
       document.getElementById('cvModal').classList.replace('hidden', 'flex');
     }
 
     function closeCvModal() {
-      document.getElementById('cvModal').classList.replace('flex', 'hidden');
+      const m = document.getElementById('cvModal');
+      m.classList.remove('flex');
+      m.classList.add('hidden');
     }
 
-    function printCvSheet() {
-      const host = document.getElementById('printHost');
-      host.innerHTML = `<div id="cvPrintSheet" class="bg-white text-slate-900 p-8 text-left space-y-5 text-[13px] leading-relaxed">${buildCvSheetHtml()}</div>`;
-      host.classList.remove('hidden');
-      window.print();
-      setTimeout(() => {
-        host.classList.add('hidden');
-        host.innerHTML = '';
-      }, 300);
-    }
-
-    // Normalisasi nomor WA ke format internasional (contoh: 0896... -> 62896...)
+    // Normalisasi nomor WA ke format internasional
     function normalizeWaNumber(raw) {
       let digits = String(raw || '').replace(/\D+/g, '');
       if (!digits) return '';
@@ -1236,17 +1199,30 @@
     }
     waInputEl.addEventListener('input', updateWaButtonLabel);
 
-    // Kontak WhatsApp: langsung ke nomor pengguna bila diisi, atau ke WA Sandi jika kosong
+    // Template pesan WhatsApp terstruktur
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const nama = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const subjek = String(fd.get('subject') || '').trim();
+      const pesan = String(fd.get('message') || '').trim();
       const userEnteredWa = normalizeWaNumber(fd.get('wa_target'));
       const fallbackSandiWa = normalizeWaNumber(DATA.profile.whatsappNumber) || '6289681247609';
       const targetWa = userEnteredWa || fallbackSandiWa;
 
-      const text = userEnteredWa
-        ? `Halo ${fd.get('name')}, berikut detail pesan terkait "${fd.get('subject')}" (Email: ${fd.get('email')}):\n\n${fd.get('message')}`
-        : `Halo Sandi, saya ${fd.get('name')} (${fd.get('email')}).\n\nSubjek: ${fd.get('subject')}\nPesan:\n${fd.get('message')}`;
+      const text = [
+        `*PESAN MASUK — PORTOFOLIO RESMI*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `*Pengirim* : ${nama}`,
+        `*Email*    : ${email}`,
+        `*Subjek*   : ${subjek}`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `*Isi Pesan:*`,
+        pesan,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `_Dikirim melalui formulir kontak web portofolio Sandi Yudha._`
+      ].join('\n');
 
       window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
@@ -1255,13 +1231,13 @@
       const form = document.getElementById('contactForm');
       if (!form.reportValidity()) return;
       const fd = new FormData(form);
-      const waLine = normalizeWaNumber(fd.get('wa_target')) ? `\nNomor WA: ${normalizeWaNumber(fd.get('wa_target'))}` : '';
-      const body = `Nama: ${fd.get('name')}\nEmail: ${fd.get('email')}${waLine}\n\n${fd.get('message')}`;
+      const waLine = normalizeWaNumber(fd.get('wa_target')) ? `\nNomor WhatsApp: ${normalizeWaNumber(fd.get('wa_target'))}` : '';
+      const body = `Pengirim: ${fd.get('name')}\nEmail: ${fd.get('email')}${waLine}\n\nIsi Pesan:\n${fd.get('message')}`;
       window.location.href = `mailto:${DATA.profile.email}?subject=${encodeURIComponent(fd.get('subject'))}&body=${encodeURIComponent(body)}`;
     }
 
     // =========================================================================
-    // GITHUB API ENGINE (UPLOAD PERMANEN DARI PANEL SANDI -> AUTO DEPLOY VERCEL)
+    // GITHUB API ENGINE
     // =========================================================================
     function ghReadHeaders() {
       return {
@@ -1313,15 +1289,15 @@
         const err = await putRes.json().catch(() => ({}));
         const msg = err.message || '';
         if (putRes.status === 401) {
-          throw new Error('Token GitHub tidak valid atau sudah kedaluwarsa. Silakan buat token baru.');
+          throw new Error('Token GitHub tidak valid atau telah kedaluwarsa.');
         }
         if (putRes.status === 403 || msg.includes('Resource not accessible')) {
-          throw new Error('Token tidak punya izin tulis! Pastikan pada pengaturan Token GitHub, bagian Permissions -> Contents sudah diubah ke "Read and write".');
+          throw new Error('Token tidak memiliki izin tulis (Contents: Read and write).');
         }
         if (putRes.status === 404) {
-          throw new Error(`Repository "${GH_CONFIG.owner}/${GH_CONFIG.repo}" (branch ${branch}) tidak ditemukan atau kosong.`);
+          throw new Error(`Repositori "${GH_CONFIG.owner}/${GH_CONFIG.repo}" tidak ditemukan.`);
         }
-        throw new Error(msg || `Gagal menyimpan ke GitHub (HTTP ${putRes.status})`);
+        throw new Error(msg || `Gagal menyimpan perubahan (HTTP ${putRes.status}).`);
       }
       return putRes.json();
     }
@@ -1338,29 +1314,44 @@
 
     async function uploadBinaryToGithub(file, folderPrefix) {
       if (file.size > 25 * 1024 * 1024) {
-        throw new Error('Ukuran file maksimal 25 MB.');
+        throw new Error('Ukuran berkas melebihi batas maksimal 25 MB.');
       }
       const ext = (file.name.split('.').pop() || '').toLowerCase();
       if (!['png', 'jpg', 'jpeg', 'webp', 'pdf', 'doc', 'docx'].includes(ext)) {
-        throw new Error('Format file hanya mendukung PDF, PNG, JPG, WEBP, atau DOCX.');
+        throw new Error('Format berkas hanya mendukung PDF, PNG, JPG, WEBP, atau DOCX.');
       }
       const cleanBase = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) || 'file';
       const repoPath = `assets/uploads/${folderPrefix}_${cleanBase}_${Date.now()}.${ext}`;
       const b64 = await fileToBase64(file);
-      await ghPutFile(repoPath, b64, `Upload ${file.name} oleh Sandi Yudha`);
+      await ghPutFile(repoPath, b64, `Unggah ${file.name}`);
       LOCAL_PREVIEW[repoPath] = URL.createObjectURL(file);
       const fileType = ext === 'pdf' ? 'pdf' : (['png', 'jpg', 'jpeg', 'webp'].includes(ext) ? 'image' : 'doc');
       return { path: repoPath, type: fileType, name: file.name };
     }
 
+    // Perbaikan penuh fungsi buka/tutup Panel Sandi
     function openSandiModal() {
-      document.getElementById('sandiModal').classList.replace('hidden', 'flex');
+      const m = document.getElementById('sandiModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
       document.getElementById('loginErrorBox').classList.add('hidden');
       syncSandiUI();
     }
     function closeSandiModal() {
-      document.getElementById('sandiModal').classList.replace('hidden', 'flex');
+      const m = document.getElementById('sandiModal');
+      m.classList.remove('flex');
+      m.classList.add('hidden');
     }
+
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSandiModal();
+        closeCvModal();
+        closeFileViewer();
+      }
+    });
+
     function syncSandiUI() {
       const loggedIn = !!GH_CONFIG;
       document.getElementById('sandiLoginView').classList.toggle('hidden', loggedIn);
@@ -1390,29 +1381,29 @@
       errBox.classList.add('hidden');
 
       if (!owner || !repo || !token) {
-        errBox.textContent = 'Mohon lengkapi Username GitHub, Nama Repository, dan Personal Access Token.';
+        errBox.textContent = 'Username GitHub, Nama Repositori, dan Personal Access Token wajib diisi.';
         errBox.classList.remove('hidden');
         return;
       }
       if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
-        errBox.textContent = 'Kode yang dimasukkan bukan Token GitHub (harus diawali github_pat_ atau ghp_). Jangan masukkan password akun GitHub biasa.';
+        errBox.textContent = 'Format token tidak valid. Gunakan Personal Access Token yang diawali github_pat_ atau ghp_.';
         errBox.classList.remove('hidden');
         return;
       }
 
       const btn = document.getElementById('loginSubmitBtn');
       btn.disabled = true;
-      btn.textContent = 'Memverifikasi akun Sandi...';
+      btn.textContent = 'Memverifikasi akses...';
       try {
         const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
           headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
         });
         if (!res.ok) {
-          throw new Error(`Repository "${owner}/${repo}" tidak ditemukan atau Token salah (HTTP ${res.status}). Pastikan repo sudah dibuat di GitHub.`);
+          throw new Error(`Repositori "${owner}/${repo}" tidak ditemukan atau token tidak valid (HTTP ${res.status}).`);
         }
         const info = await res.json();
         if (info.permissions && info.permissions.push === false) {
-          throw new Error('Token ini tidak memiliki izin tulis. Ubah Permissions -> Contents menjadi "Read and write" di GitHub.');
+          throw new Error('Token tidak memiliki izin tulis (Contents: Read and write).');
         }
 
         GH_CONFIG = { owner, repo, token, branch: info.default_branch || 'main' };
@@ -1427,7 +1418,7 @@
           }
         }
 
-        await syncDataJsonToGithub('Verifikasi koneksi Panel Sandi Yudha');
+        await syncDataJsonToGithub('Verifikasi koneksi panel manajemen');
 
         if (document.getElementById('rememberTokenChk').checked) {
           localStorage.setItem('sy_gh_admin', JSON.stringify(GH_CONFIG));
@@ -1436,15 +1427,15 @@
         document.getElementById('ghTokenInput').value = '';
         renderAll();
         syncSandiUI();
-        setBanner('Akun Sandi Yudha aktif! Anda siap mengunggah CV, foto, sertifikat, dan dokumen lainnya.', 'success');
-        showToast('Berhasil masuk sebagai Sandi Yudha!');
+        setBanner('Autentikasi berhasil. Panel manajemen siap digunakan.', 'success');
+        showToast('Berhasil masuk ke panel manajemen.');
       } catch (err) {
         GH_CONFIG = null;
-        errBox.textContent = err.message || 'Gagal login.';
+        errBox.textContent = err.message || 'Autentikasi gagal.';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Masuk sebagai Sandi';
+        btn.textContent = 'Masuk ke Panel';
       }
     }
 
@@ -1453,13 +1444,13 @@
       localStorage.removeItem('sy_gh_admin');
       setBanner('');
       syncSandiUI();
-      showToast('Berhasil keluar dari akun Sandi.');
+      showToast('Sesi autentikasi telah diakhiri.');
     }
 
     function renderSandiPanelContent() {
       document.getElementById('currentCvInfo').textContent = DATA.profile.cv_url
-        ? `File aktif: ${DATA.profile.cv_name || DATA.profile.cv_url}`
-        : 'Belum ada file CV terunggah.';
+        ? `Berkas aktif: ${DATA.profile.cv_name || DATA.profile.cv_url}`
+        : 'Belum ada berkas CV terunggah.';
       document.getElementById('removeCvBtn').classList.toggle('hidden', !DATA.profile.cv_url);
 
       document.getElementById('currentPhotoInfo').textContent = DATA.profile.photo_url
@@ -1471,15 +1462,15 @@
         <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <div class="font-semibold text-sm text-slate-900 dark:text-white">${esc(c.title)}</div>
-            <div class="text-xs text-slate-500">${esc(c.date)} &bull; ${c.file_url ? `<span class="text-teal-700 dark:text-teal-400 font-medium">${esc(c.file_name || 'File terunggah')}</span>` : 'Belum ada file'}</div>
+            <div class="text-xs text-slate-500">${esc(c.date)} &bull; ${c.file_url ? `<span class="text-teal-700 dark:text-teal-400 font-medium">${esc(c.file_name || 'Berkas terunggah')}</span>` : 'Belum ada berkas'}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <label class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold cursor-pointer">
-              ${c.file_url ? 'Ganti File' : 'Upload PNG/JPG/PDF'}
+              ${c.file_url ? 'Ganti Berkas' : 'Unggah Berkas'}
               <input type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" onchange="handleUploadCertFile('${escAttr(c.id)}', this)" class="hidden" />
             </label>
-            ${c.file_url ? `<button type="button" onclick="handleRemoveCertFile('${escAttr(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-amber-300 text-amber-700 dark:text-amber-400 text-xs font-semibold">Hapus File</button>` : ''}
-            <button type="button" onclick="handleDeleteCert('${escAttr(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus Kartu</button>
+            ${c.file_url ? `<button type="button" onclick="handleRemoveCertFile('${escAttr(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-amber-300 text-amber-700 dark:text-amber-400 text-xs font-semibold">Hapus Berkas</button>` : ''}
+            <button type="button" onclick="handleDeleteCert('${escAttr(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus</button>
           </div>
         </div>
       `).join('');
@@ -1495,7 +1486,7 @@
             <button type="button" onclick="handleDeleteDoc('${escAttr(d.id)}')" class="px-2.5 py-1 rounded-lg border border-red-300 text-red-600 text-xs font-semibold shrink-0">Hapus</button>
           </div>
         `).join('')
-        : `<div class="text-xs text-slate-500">Belum ada dokumen tambahan yang diunggah.</div>`;
+        : `<div class="text-xs text-slate-500">Belum ada dokumen pendukung yang diunggah.</div>`;
 
       document.getElementById('sandiProjectList').innerHTML = (DATA.projects || []).map(p => `
         <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -1515,31 +1506,31 @@
 
     async function handleUploadCv() {
       const file = document.getElementById('inputCvPdf').files[0];
-      if (!file) return setBanner('Pilih file CV terlebih dahulu sebelum menekan tombol Upload.', 'error');
-      setBanner(`Sedang mengunggah "${file.name}" ke GitHub... Mohon tunggu sebentar.`, 'info');
+      if (!file) return setBanner('Pilih berkas CV terlebih dahulu.', 'error');
+      setBanner(`Mengunggah "${file.name}"...`, 'info');
       try {
         const uploaded = await uploadBinaryToGithub(file, 'cv');
         DATA.profile.cv_url = uploaded.path;
         DATA.profile.cv_name = uploaded.name;
-        await syncDataJsonToGithub('Update file CV resmi oleh Sandi Yudha');
+        await syncDataJsonToGithub('Perbarui berkas CV');
         document.getElementById('inputCvPdf').value = '';
         renderAll();
-        setBanner(`Berhasil! File CV "${uploaded.name}" sudah tersimpan dan akan aktif di link Vercel untuk publik dalam ±20 detik.`, 'success');
-        showToast('File CV berhasil diunggah!');
+        setBanner(`Berkas CV "${uploaded.name}" berhasil disimpan.`, 'success');
+        showToast('Berkas CV berhasil diunggah.');
       } catch (e) {
-        setBanner(`Gagal upload CV: ${e.message}`, 'error');
+        setBanner(`Gagal mengunggah CV: ${e.message}`, 'error');
       }
     }
 
     async function handleRemoveCv() {
-      if (!confirm('Hapus lampiran file CV dari web?')) return;
+      if (!confirm('Hapus berkas CV ini?')) return;
       DATA.profile.cv_url = '';
       DATA.profile.cv_name = '';
-      setBanner('Menghapus lampiran CV...', 'info');
+      setBanner('Menghapus berkas CV...', 'info');
       try {
-        await syncDataJsonToGithub('Hapus lampiran file CV');
+        await syncDataJsonToGithub('Hapus berkas CV');
         renderAll();
-        setBanner('Lampiran file CV dihapus.', 'success');
+        setBanner('Berkas CV berhasil dihapus.', 'success');
       } catch (e) {
         setBanner(e.message, 'error');
       }
@@ -1547,18 +1538,18 @@
 
     async function handleUploadPhoto() {
       const file = document.getElementById('inputPhotoImg').files[0];
-      if (!file) return setBanner('Pilih foto PNG/JPG terlebih dahulu.', 'error');
-      setBanner(`Sedang mengunggah foto "${file.name}"...`, 'info');
+      if (!file) return setBanner('Pilih foto profil terlebih dahulu.', 'error');
+      setBanner(`Mengunggah "${file.name}"...`, 'info');
       try {
         const uploaded = await uploadBinaryToGithub(file, 'foto');
         DATA.profile.photo_url = uploaded.path;
-        await syncDataJsonToGithub('Update foto profil Sandi Yudha');
+        await syncDataJsonToGithub('Perbarui foto profil');
         document.getElementById('inputPhotoImg').value = '';
         renderAll();
-        setBanner('Foto profil berhasil diunggah! Akan tampil di link Vercel dalam ±20 detik.', 'success');
-        showToast('Foto profil berhasil diperbarui!');
+        setBanner('Foto profil berhasil diperbarui.', 'success');
+        showToast('Foto profil diperbarui.');
       } catch (e) {
-        setBanner(`Gagal upload foto: ${e.message}`, 'error');
+        setBanner(`Gagal mengunggah foto: ${e.message}`, 'error');
       }
     }
 
@@ -1569,7 +1560,7 @@
       try {
         await syncDataJsonToGithub('Hapus foto profil');
         renderAll();
-        setBanner('Foto profil dihapus.', 'success');
+        setBanner('Foto profil berhasil dihapus.', 'success');
       } catch (e) {
         setBanner(e.message, 'error');
       }
@@ -1578,7 +1569,7 @@
     async function handleUploadCertFile(certId, inputEl) {
       const file = inputEl.files[0];
       if (!file) return;
-      setBanner(`Sedang mengunggah "${file.name}" ke GitHub...`, 'info');
+      setBanner(`Mengunggah "${file.name}"...`, 'info');
       try {
         const uploaded = await uploadBinaryToGithub(file, 'cert');
         const cert = DATA.certificates.find(c => c.id === certId);
@@ -1587,13 +1578,13 @@
           cert.file_type = uploaded.type;
           cert.file_name = uploaded.name;
         }
-        await syncDataJsonToGithub(`Upload sertifikat ${file.name}`);
+        await syncDataJsonToGithub(`Unggah sertifikat ${file.name}`);
         inputEl.value = '';
         renderAll();
-        setBanner(`Berhasil! Sertifikat "${uploaded.name}" tersimpan dan akan tampil untuk publik di Vercel dalam ±20 detik.`, 'success');
-        showToast('Berkas sertifikat berhasil diunggah!');
+        setBanner(`Berkas sertifikat "${uploaded.name}" berhasil disimpan.`, 'success');
+        showToast('Berkas sertifikat diunggah.');
       } catch (e) {
-        setBanner(`Gagal upload sertifikat: ${e.message}`, 'error');
+        setBanner(`Gagal mengunggah sertifikat: ${e.message}`, 'error');
       }
     }
 
@@ -1605,9 +1596,9 @@
       cert.file_name = '';
       setBanner('Menghapus berkas sertifikat...', 'info');
       try {
-        await syncDataJsonToGithub('Hapus lampiran sertifikat');
+        await syncDataJsonToGithub('Hapus berkas sertifikat');
         renderAll();
-        setBanner('Berkas sertifikat dihapus.', 'success');
+        setBanner('Berkas sertifikat berhasil dihapus.', 'success');
       } catch (e) {
         setBanner(e.message, 'error');
       }
@@ -1617,7 +1608,7 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const file = document.getElementById('newCertFile').files[0];
-      setBanner('Menyimpan sertifikat baru...', 'info');
+      setBanner('Menyimpan sertifikat...', 'info');
       try {
         let uploaded = { path: '', type: '', name: '' };
         if (file) uploaded = await uploadBinaryToGithub(file, 'cert');
@@ -1631,24 +1622,24 @@
           file_type: uploaded.type,
           file_name: uploaded.name
         });
-        await syncDataJsonToGithub('Tambah sertifikat baru oleh Sandi Yudha');
+        await syncDataJsonToGithub('Tambah sertifikat baru');
         e.target.reset();
         renderAll();
-        setBanner('Sertifikat baru tersimpan! Vercel memperbarui halaman publik dalam ±20 detik.', 'success');
-        showToast('Sertifikat ditambahkan!');
+        setBanner('Sertifikat berhasil disimpan.', 'success');
+        showToast('Sertifikat ditambahkan.');
       } catch (err) {
         setBanner(`Gagal menyimpan sertifikat: ${err.message}`, 'error');
       }
     });
 
     async function handleDeleteCert(certId) {
-      if (!confirm('Hapus kartu sertifikat ini dari portofolio?')) return;
+      if (!confirm('Hapus data sertifikat ini?')) return;
       DATA.certificates = DATA.certificates.filter(c => c.id !== certId);
       setBanner('Menghapus sertifikat...', 'info');
       try {
         await syncDataJsonToGithub('Hapus sertifikat');
         renderAll();
-        setBanner('Sertifikat dihapus.', 'success');
+        setBanner('Sertifikat berhasil dihapus.', 'success');
       } catch (e) {
         setBanner(e.message, 'error');
       }
@@ -1658,8 +1649,8 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const file = document.getElementById('newDocFile').files[0];
-      if (!file) return setBanner('Pilih file terlebih dahulu.', 'error');
-      setBanner(`Sedang mengunggah "${file.name}"...`, 'info');
+      if (!file) return setBanner('Pilih berkas terlebih dahulu.', 'error');
+      setBanner(`Mengunggah "${file.name}"...`, 'info');
       try {
         const uploaded = await uploadBinaryToGithub(file, 'doc');
         DATA.documents = DATA.documents || [];
@@ -1672,13 +1663,13 @@
           file_type: uploaded.type,
           file_name: uploaded.name
         });
-        await syncDataJsonToGithub(`Upload dokumen ${file.name} oleh Sandi Yudha`);
+        await syncDataJsonToGithub(`Unggah dokumen ${file.name}`);
         e.target.reset();
         renderAll();
-        setBanner(`Berhasil! "${uploaded.name}" tersimpan dan bisa dilihat/diunduh publik di Vercel dalam ±20 detik.`, 'success');
-        showToast('File berhasil diunggah!');
+        setBanner(`Dokumen "${uploaded.name}" berhasil disimpan.`, 'success');
+        showToast('Dokumen berhasil diunggah.');
       } catch (err) {
-        setBanner(`Gagal upload dokumen: ${err.message}`, 'error');
+        setBanner(`Gagal mengunggah dokumen: ${err.message}`, 'error');
       }
     });
 
@@ -1689,7 +1680,7 @@
       try {
         await syncDataJsonToGithub('Hapus dokumen pendukung');
         renderAll();
-        setBanner('Dokumen dihapus.', 'success');
+        setBanner('Dokumen berhasil dihapus.', 'success');
       } catch (e) {
         setBanner(e.message, 'error');
       }
@@ -1708,13 +1699,13 @@
         summary: (fd.get('summary') || '').trim(),
         highlights: String(fd.get('highlights') || '').split('\n').map(s => s.trim()).filter(Boolean)
       });
-      setBanner('Menyimpan proyek baru...', 'info');
+      setBanner('Menyimpan proyek...', 'info');
       try {
         await syncDataJsonToGithub('Tambah proyek portofolio');
         e.target.reset();
         renderAll();
-        setBanner('Proyek tersimpan! Vercel memperbarui halaman publik dalam ±20 detik.', 'success');
-        showToast('Proyek ditambahkan!');
+        setBanner('Proyek berhasil disimpan.', 'success');
+        showToast('Proyek ditambahkan.');
       } catch (err) {
         setBanner(err.message, 'error');
       }
@@ -1727,7 +1718,7 @@
       try {
         await syncDataJsonToGithub('Hapus proyek');
         renderAll();
-        setBanner('Proyek dihapus.', 'success');
+        setBanner('Proyek berhasil dihapus.', 'success');
       } catch (e) {
         setBanner(e.message, 'error');
       }
@@ -1741,12 +1732,12 @@
       });
       setBanner('Menyimpan biodata...', 'info');
       try {
-        await syncDataJsonToGithub('Update biodata profil');
+        await syncDataJsonToGithub('Perbarui biodata profil');
         renderAll();
-        setBanner('Biodata diperbarui! Vercel memperbarui halaman publik dalam ±20 detik.', 'success');
-        showToast('Biodata disimpan!');
+        setBanner('Biodata berhasil diperbarui.', 'success');
+        showToast('Biodata disimpan.');
       } catch (err) {
-        setBanner(e.message, 'error');
+        setBanner(err.message, 'error');
       }
     });
 
