@@ -136,6 +136,16 @@
   ],
   "certificates": [
     {
+      "id": "cert_1797355329783",
+      "title": "Apa saja",
+      "issuer": "Mmmm",
+      "date": "12 Desember 2026",
+      "desc": "Yah gitu",
+      "file_url": "",
+      "file_type": "",
+      "file_name": ""
+    },
+    {
       "id": "cert_ccna",
       "title": "CCNA: Switching, Routing, and Wireless Essentials",
       "issuer": "Cisco Networking Academy",
