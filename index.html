@@ -24,55 +24,127 @@
     };
   </script>
   <style>
-    /* Latar Belakang Mode Terang: Slate lembut dengan radial halus profesional */
+    /* Latar Belakang Mode Terang: Slate lembut dengan pencahayaan radial profesional */
     .bg-executive {
-      background-color: #F4F6FA;
+      background-color: #F3F6FB;
       background-image:
-        radial-gradient(at 0% 0%, rgba(30, 64, 175, 0.07) 0px, transparent 52%),
-        radial-gradient(at 100% 18%, rgba(13, 148, 136, 0.06) 0px, transparent 48%),
+        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 14%, rgba(13, 148, 136, 0.07) 0px, transparent 46%),
         radial-gradient(at 50% 100%, rgba(71, 85, 105, 0.05) 0px, transparent 55%);
     }
-    /* Latar Belakang Mode Gelap: Midnight Navy dengan pencahayaan atmosferik halus */
+    /* Latar Belakang Mode Gelap: Midnight Navy dengan atmosfer lembut */
     .dark .bg-executive {
-      background-color: #070B14;
+      background-color: #060A13;
       background-image:
-        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
-        radial-gradient(at 100% 20%, rgba(20, 184, 166, 0.10) 0px, transparent 48%),
-        radial-gradient(at 50% 100%, rgba(30, 41, 59, 0.35) 0px, transparent 55%);
+        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.16) 0px, transparent 48%),
+        radial-gradient(at 100% 18%, rgba(20, 184, 166, 0.11) 0px, transparent 46%),
+        radial-gradient(at 50% 100%, rgba(30, 41, 59, 0.36) 0px, transparent 55%);
     }
 
     /* Pola garis tipis struktural */
     .bg-subtle-grid {
       background-size: 56px 56px;
       background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.22) 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.22) 72%, transparent 100%);
     }
     .dark .bg-subtle-grid {
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(148, 163, 184, 0.048) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.048) 1px, transparent 1px);
     }
 
-    /* Permukaan kartu profesional */
+    /* Sistem Kartu Premium: kedalaman berlapis, garis aksen atas halus, dan transisi elegan */
     .card-surface {
-      background: rgba(255, 255, 255, 0.94);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.94) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.78);
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 10px 26px -14px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
-    .dark .card-surface {
-      background: rgba(15, 23, 42, 0.78);
+    .card-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #1e40af, #0d9488);
+      opacity: 0;
+      transition: opacity 0.24s ease;
     }
     .card-surface:hover {
-      border-color: rgba(30, 64, 175, 0.28);
-      box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.14);
+      transform: translateY(-3px);
+      border-color: rgba(30, 64, 175, 0.34);
+      box-shadow:
+        0 4px 10px -2px rgba(15, 23, 42, 0.06),
+        0 20px 38px -18px rgba(30, 58, 138, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .card-surface:hover::before {
+      opacity: 1;
+    }
+
+    .dark .card-surface {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 18, 34, 0.82) 100%);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.35),
+        0 12px 28px -14px rgba(0, 0, 0, 0.60),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .dark .card-surface::before {
+      background: linear-gradient(90deg, #3b82f6, #14b8a6);
     }
     .dark .card-surface:hover {
-      border-color: rgba(96, 165, 250, 0.30);
-      box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.65);
+      border-color: rgba(96, 165, 250, 0.40);
+      box-shadow:
+        0 6px 14px -2px rgba(0, 0, 0, 0.45),
+        0 22px 42px -18px rgba(37, 99, 235, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    /* Variasi Kartu Penghargaan (Award) */
+    .card-award {
+      background: linear-gradient(145deg, rgba(240, 253, 250, 0.96) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(239, 246, 255, 0.94) 100%);
+      border-color: rgba(13, 148, 136, 0.28);
+    }
+    .card-award::before {
+      opacity: 1;
+      background: linear-gradient(90deg, #0d9488, #2563eb);
+    }
+    .dark .card-award {
+      background: linear-gradient(145deg, rgba(13, 42, 48, 0.72) 0%, rgba(15, 23, 42, 0.88) 60%, rgba(17, 29, 58, 0.84) 100%);
+      border-color: rgba(20, 184, 166, 0.34);
+    }
+
+    /* Bullet daftar rapi dengan penanda presisi */
+    .premium-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .premium-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+    .premium-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #1d4ed8, #0d9488);
+    }
+    .dark .premium-list li::before {
+      background: linear-gradient(135deg, #60a5fa, #2dd4bf);
     }
 
     main, section, article, aside, form {
@@ -91,7 +163,7 @@
   <div class="fixed inset-0 -z-10 pointer-events-none bg-subtle-grid"></div>
 
   <!-- Navbar Sticky -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#070B14]/85 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#060A13]/85 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#profil" class="flex items-center gap-2.5 shrink-0 min-w-0">
         <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shrink-0">SY</span>
@@ -130,7 +202,7 @@
     </div>
 
     <!-- Menu Mobile -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070B14]/95 px-4 py-3">
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#060A13]/95 px-4 py-3">
       <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-x-5 text-xs font-medium text-slate-700 dark:text-slate-300 text-left">
         <a href="#profil" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Profil</a>
         <a href="#pengalaman" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-blue-700">Pengalaman</a>
@@ -144,69 +216,69 @@
   </header>
 
   <!-- Konten Utama -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-16 sm:space-y-20">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-16 sm:space-y-24">
 
     <!-- HERO & PROFIL -->
-    <section id="profil" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
+    <section id="profil" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal-700/20 dark:border-teal-400/25 bg-teal-50/90 dark:bg-teal-950/45 text-teal-800 dark:text-teal-300 text-xs font-medium">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-teal-700/20 dark:border-teal-400/25 bg-teal-50/90 dark:bg-teal-950/45 text-teal-800 dark:text-teal-300 text-xs font-medium shadow-xs">
           <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400"></span>
           Terbuka untuk Peluang Magang, Proyek IT &amp; Karier
         </div>
 
         <div class="space-y-2.5">
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white leading-[1.15]" id="heroName"></h1>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white leading-[1.14]" id="heroName"></h1>
           <p class="text-sm sm:text-base lg:text-lg font-semibold text-blue-800 dark:text-blue-400 leading-snug max-w-[60ch]" id="heroRole"></p>
         </div>
 
-        <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.78] max-w-[65ch] text-justify" id="heroSummary"></p>
+        <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.8] max-w-[65ch] text-justify" id="heroSummary"></p>
 
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-          <button type="button" onclick="openCvModal()" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+          <button type="button" onclick="openCvModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-800 to-blue-700 hover:from-blue-900 hover:to-blue-800 dark:from-blue-600 dark:to-blue-500 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition inline-flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             Pratinjau &amp; Unduh CV
           </button>
-          <a href="#sertifikasi" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-700 dark:hover:border-blue-400 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition">
+          <a href="#sertifikasi" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-blue-700 dark:hover:border-blue-400 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition">
             Lihat Sertifikat
           </a>
-          <a id="heroGithub" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 sm:py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium transition">
+          <a id="heroGithub" href="#" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 hover:border-slate-400 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium transition">
             GitHub
           </a>
         </div>
       </div>
 
-      <!-- Kartu Ringkasan Profil -->
+      <!-- Kartu Ringkasan Profil Premium -->
       <aside class="lg:col-span-5">
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
+        <div class="card-surface rounded-2xl p-6 sm:p-7 space-y-5 text-left">
           <div class="flex items-center gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-800">
-            <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-xl flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+            <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-xl flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-blue-800/15 dark:ring-blue-400/20 shadow-sm">
               SY
             </div>
             <div class="min-w-0 text-left">
               <div class="font-display font-bold text-slate-900 dark:text-white text-base truncate" id="cardName"></div>
               <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Universitas Darma Persada</div>
-              <div class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 text-xs font-mono font-medium">
+              <div class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 text-xs font-mono font-semibold">
                 IPK <span id="cardGpa"></span>
               </div>
             </div>
           </div>
 
           <dl class="space-y-3 text-xs sm:text-sm text-left">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 py-1 border-b border-slate-100 dark:border-slate-800/70">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Domisili</dt>
               <dd class="font-medium text-slate-800 dark:text-slate-100 sm:text-right" id="cardLocation"></dd>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 py-1 border-b border-slate-100 dark:border-slate-800/70">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Telepon</dt>
               <dd class="font-mono text-[13px] font-medium text-slate-800 dark:text-slate-100 sm:text-right" id="cardPhone"></dd>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 py-1 border-b border-slate-100 dark:border-slate-800/70">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Email</dt>
               <dd class="font-medium text-blue-800 dark:text-blue-400 sm:text-right break-all" id="cardEmail"></dd>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 pt-1">
               <dt class="text-slate-500 dark:text-slate-400 shrink-0">Beasiswa</dt>
-              <dd class="font-medium text-teal-700 dark:text-teal-400 sm:text-right">KIP-Kuliah 2023</dd>
+              <dd class="font-semibold text-teal-700 dark:text-teal-400 sm:text-right">KIP-Kuliah 2023</dd>
             </div>
           </dl>
         </div>
@@ -214,54 +286,54 @@
     </section>
 
     <!-- PENGALAMAN KERJA & PENDIDIKAN -->
-    <section id="pengalaman" class="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="pengalaman" class="scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Riwayat Profesional &amp; Akademik</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Pengalaman Kerja &amp; Pendidikan</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-        <div class="lg:col-span-7 space-y-5" id="experienceList"></div>
-        <div class="lg:col-span-5 space-y-5">
-          <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
-            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-teal-600"></span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+        <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6" id="experienceList"></div>
+        <div class="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+          <div class="card-surface rounded-2xl p-6 space-y-5 text-left">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2.5">
+              <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-blue-700 to-teal-600"></span>
               Riwayat Pendidikan
             </h3>
             <div class="space-y-5 divide-y divide-slate-200/80 dark:divide-slate-800" id="educationList"></div>
           </div>
-          <div class="card-surface rounded-2xl border border-teal-700/25 dark:border-teal-500/30 bg-teal-50/45 dark:bg-teal-950/25 p-5 sm:p-6 shadow-sm text-left space-y-2.5" id="awardCard"></div>
+          <div class="card-surface card-award rounded-2xl p-6 text-left space-y-3 flex-1 flex flex-col justify-center" id="awardCard"></div>
         </div>
       </div>
     </section>
 
     <!-- PROYEK PERKULIAHAN -->
-    <section id="proyek" class="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="proyek" class="scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Portofolio Sistem</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Proyek Perkuliahan &amp; Pengembangan</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" id="projectList"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" id="projectList"></div>
     </section>
 
     <!-- ORGANISASI & KEPANITIAAN -->
-    <section id="organisasi" class="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="organisasi" class="scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kepemimpinan &amp; Kontribusi Kampus</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Organisasi &amp; Kepanitiaan</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
-          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div class="card-surface rounded-2xl p-6 space-y-5 text-left h-full">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2.5">
             <span class="w-1.5 h-5 rounded-full bg-blue-700"></span>
             Pengalaman Organisasi
           </h3>
           <div class="space-y-5 divide-y divide-slate-200/80 dark:divide-slate-800" id="organizationList"></div>
         </div>
 
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
-          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+        <div class="card-surface rounded-2xl p-6 space-y-5 text-left h-full">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2.5">
             <span class="w-1.5 h-5 rounded-full bg-teal-600"></span>
             Pengalaman Kepanitiaan
           </h3>
@@ -271,8 +343,8 @@
     </section>
 
     <!-- LISENSI & SERTIFIKASI (HANYA MENAMPILKAN BERKAS HASIL UNGGAHAN) -->
-    <section id="sertifikasi" class="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="sertifikasi" class="scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kredensial &amp; Kompetensi</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Lisensi &amp; Sertifikasi</h2>
       </div>
@@ -280,52 +352,54 @@
     </section>
 
     <!-- DOKUMEN & BERKAS PENDUKUNG (HANYA MUNCUL JIKA ADA BERKAS DIUNGGAH) -->
-    <section id="dokumenSection" class="hidden scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="dokumenSection" class="hidden scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400 font-semibold">Lampiran Resmi</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Dokumen &amp; Berkas Pendukung</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="documentList"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" id="documentList"></div>
     </section>
 
     <!-- KEMAMPUAN -->
-    <section id="keahlian" class="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="keahlian" class="scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kompetensi</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Kemampuan Teknis &amp; Non-Teknis</h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" id="skillsGrid"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch" id="skillsGrid"></div>
     </section>
 
     <!-- KONTAK -->
-    <section id="kontak" class="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 text-left">
+    <section id="kontak" class="scroll-mt-24 space-y-7 sm:space-y-8">
+      <div class="border-b border-slate-200/90 dark:border-slate-800 pb-4 text-left">
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Hubungi Saya</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Kontak &amp; Kolaborasi</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-        <div class="lg:col-span-5 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 text-left">
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">
-            Formulir di samping digunakan untuk mengirimkan pesan secara langsung melalui layanan WhatsApp atau surat elektronik (Email).
-          </p>
-          <div class="space-y-3 text-sm">
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
-              <div class="font-medium text-slate-900 dark:text-white mt-0.5 break-all" id="contactEmail"></div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-xs text-slate-500 dark:text-slate-400">WhatsApp / Telepon</div>
-              <div class="font-mono font-medium text-slate-900 dark:text-white mt-0.5" id="contactPhone"></div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-xs text-slate-500 dark:text-slate-400">Alamat</div>
-              <div class="font-medium text-slate-900 dark:text-white mt-0.5" id="contactAddress"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+        <div class="lg:col-span-5 card-surface rounded-2xl p-6 space-y-5 text-left flex flex-col justify-between">
+          <div class="space-y-5">
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">
+              Formulir di samping digunakan untuk mengirimkan pesan secara langsung melalui layanan WhatsApp atau surat elektronik (Email).
+            </p>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</div>
+                <div class="font-medium text-slate-900 dark:text-white mt-1 break-all" id="contactEmail"></div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">WhatsApp / Telepon</div>
+                <div class="font-mono font-medium text-slate-900 dark:text-white mt-1" id="contactPhone"></div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Alamat</div>
+                <div class="font-medium text-slate-900 dark:text-white mt-1" id="contactAddress"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <form id="contactForm" class="lg:col-span-7 card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4 text-left">
+        <form id="contactForm" class="lg:col-span-7 card-surface rounded-2xl p-6 space-y-4 text-left">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
@@ -575,7 +649,7 @@
   },
   "profile": {
     "name": "Sandi Yudha",
-    "role": "Mahasiswa S1 Teknologi Informasi (Semester 7) • Pengembangan Sistem & Inovasi Teknologi",
+    "role": "Mahasiswa S1 Teknologi Informasi (Semester 7)",
     "location": "Jl. Kp Malang, Jakarta Barat 11850",
     "phone": "089681247609",
     "whatsappNumber": "6289681247609",
@@ -584,7 +658,7 @@
     "gpa": "3.46 / 4.00",
     "summary": "Saya adalah mahasiswa aktif (Semester 7) Program Studi Teknologi Informasi Universitas Darma Persada yang memiliki minat di bidang pengembangan sistem serta inovasi teknologi. Dengan dasar pengetahuan teknis yang kuat dan semangat untuk terus belajar, saya siap untuk berkontribusi secara aktif dalam proyek-proyek strategis melalui penerapan solusi teknologi yang kreatif dan terukur.",
     "photo_url": "assets/uploads/foto_71369_1797351515253.jpg",
-    "cv_url": "assets/uploads/cv_CV-Sandi_Yudha_1797351204690.pdf",
+    "cv_url": "assets/uploads/cv_CV-Sandi_Yudha_1797361424947.pdf",
     "cv_name": "CV-Sandi_Yudha.pdf"
   },
   "experiences": [
@@ -624,7 +698,7 @@
     }
   ],
   "award": {
-    "title": "Beasiswa KIP-Kuliah 2023",
+    "title": "KIP-Kuliah 2023",
     "period": "Agustus 2023",
     "desc": "Terpilih sebagai penerima program beasiswa unggulan pemerintah untuk pendidikan tinggi. Dukungan ini menjadi motivasi utama untuk terus berinovasi, berkarya kreatif, dan menciptakan solusi digital yang berdampak luas serta berkelanjutan di bidang Teknologi Informasi."
   },
@@ -720,9 +794,9 @@
       "issuer": "Data Science Certification",
       "date": "Mei 2026",
       "desc": "Menyelesaikan konsep dasar statistik, analisis eksploratif data, serta penerapan machine learning untuk menggali wawasan dan solusi berbasis data.",
-      "file_url": "assets/uploads/cert_Introduction_to_Data_Science_certificate_1797351354315.pdf",
+      "file_url": "assets/uploads/cert_Introduction_to_Data_Science_1797359874835.pdf",
       "file_type": "pdf",
-      "file_name": "Introduction_to_Data_Science_certificate_riochristian36-gmail-com_9fd5f8e3-180e-49e5-821f-9f995d9d80e7.pdf"
+      "file_name": "Introduction_to_Data_Science.pdf"
     },
     {
       "id": "cert_ds101",
@@ -730,9 +804,9 @@
       "issuer": "Data Science Certification",
       "date": "April 2026",
       "desc": "Mempelajari pengantar ilmu data, statistik dasar, analisis eksploratif, serta pemanfaatan machine learning dan AI untuk operasional bisnis dan teknologi.",
-      "file_url": "",
-      "file_type": "",
-      "file_name": ""
+      "file_url": "assets/uploads/cert_IBM_DS0101EN_Certificate___Cognitive_Cla_1797359900605.pdf",
+      "file_type": "pdf",
+      "file_name": "IBM DS0101EN Certificate _ Cognitive Class.pdf"
     },
     {
       "id": "cert_ite",
@@ -948,25 +1022,27 @@
         : 'SY';
 
       document.getElementById('experienceList').innerHTML = (DATA.experiences || []).map(e => `
-        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm text-left space-y-3">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">${esc(e.role)}</h3>
-              <p class="text-xs sm:text-sm font-medium text-blue-800 dark:text-blue-400">${esc(e.company)}</p>
+        <article class="card-surface rounded-2xl p-6 text-left space-y-4 flex-1 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">${esc(e.role)}</h3>
+                <p class="text-xs sm:text-sm font-semibold text-blue-800 dark:text-blue-400 mt-0.5">${esc(e.company)}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-mono text-[11px] font-medium shrink-0">${esc(e.period)}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] sm:text-xs">${esc(e.period)}</span>
+            <ul class="premium-list space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.72] text-justify">
+              ${(e.points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}
+            </ul>
           </div>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.7] max-w-[65ch] text-justify">
-            ${(e.points || []).map(pt => `<li>${esc(pt)}</li>`).join('')}
-          </ul>
         </article>
       `).join('');
 
       document.getElementById('educationList').innerHTML = (DATA.education || []).map((ed, idx) => `
-        <div class="${idx > 0 ? 'pt-4' : ''} text-left space-y-1">
-          <div class="flex items-start justify-between gap-2">
+        <div class="${idx > 0 ? 'pt-4' : ''} text-left space-y-1.5">
+          <div class="flex items-start justify-between gap-3">
             <h4 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${esc(ed.institution)}</h4>
-            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">${esc(ed.period)}</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">${esc(ed.period)}</span>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-300">${esc(ed.degree)}</p>
           <p class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">${esc(ed.score)}</p>
@@ -975,29 +1051,32 @@
 
       document.getElementById('awardCard').innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-teal-700 dark:text-teal-400">Penghargaan &amp; Pencapaian</span>
-          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(DATA.award.period)}</span>
+          <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-teal-800 dark:text-teal-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Penghargaan &amp; Pencapaian
+          </span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border border-teal-700/15 dark:border-teal-400/20">${esc(DATA.award.period)}</span>
         </div>
-        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${esc(DATA.award.title)}</h3>
-        <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">${esc(DATA.award.desc)}</p>
+        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">${esc(DATA.award.title)}</h3>
+        <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.76] text-justify">${esc(DATA.award.desc)}</p>
       `;
 
       document.getElementById('projectList').innerHTML = (DATA.projects || []).map(pr => `
-        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5 text-left">
-          <div class="space-y-3">
+        <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-5 text-left h-full">
+          <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">${esc(pr.category)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200/70 dark:border-teal-800/60 text-[11px] font-mono font-semibold text-teal-700 dark:text-teal-300">${esc(pr.category)}</span>
               <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${esc(pr.period)}</span>
             </div>
             <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${esc(pr.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[65ch] text-justify">${esc(pr.summary)}</p>
-            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68] text-justify">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">${esc(pr.summary)}</p>
+            <ul class="premium-list space-y-1.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68] text-justify">
               ${(pr.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}
             </ul>
           </div>
           <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-1.5">
-              ${(pr.tech || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 font-mono text-[11px] font-medium">${esc(t)}</span>`).join('')}
+              ${(pr.tech || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 border border-blue-200/60 dark:border-blue-800/50 text-blue-800 dark:text-blue-300 font-mono text-[11px] font-medium">${esc(t)}</span>`).join('')}
             </div>
             ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline">Repositori &rarr;</a>` : ''}
           </div>
@@ -1008,10 +1087,10 @@
         <div class="${i > 0 ? 'pt-4' : ''} space-y-1.5">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <h4 class="font-semibold text-sm text-slate-900 dark:text-white">${esc(o.role)}</h4>
-            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(o.period)}</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc(o.period)}</span>
           </div>
           <div class="text-xs font-medium text-blue-800 dark:text-blue-400">${esc(o.org)}</div>
-          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7] text-justify">${esc(o.desc)}</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.72] text-justify">${esc(o.desc)}</p>
         </div>
       `).join('');
 
@@ -1019,10 +1098,10 @@
         <div class="${i > 0 ? 'pt-4' : ''} space-y-1.5">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <h4 class="font-semibold text-sm text-slate-900 dark:text-white">${esc(c.role)}</h4>
-            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(c.period)}</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc(c.period)}</span>
           </div>
           <div class="text-xs font-medium text-teal-700 dark:text-teal-400">${esc(c.event)}</div>
-          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7] text-justify">${esc(c.desc)}</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.72] text-justify">${esc(c.desc)}</p>
         </div>
       `).join('');
 
@@ -1032,35 +1111,35 @@
       if (uploadedCerts.length === 0) {
         certContainer.className = '';
         certContainer.innerHTML = `
-          <div class="card-surface rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-1.5">
+          <div class="card-surface rounded-2xl border-dashed p-8 text-center space-y-1.5">
             <p class="font-display font-semibold text-sm text-slate-700 dark:text-slate-300">Data sertifikat tidak ditemukan</p>
             <p class="text-xs text-slate-500 dark:text-slate-400">Belum ada berkas sertifikat yang diunggah.</p>
           </div>
         `;
       } else {
-        certContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6';
+        certContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch';
         certContainer.innerHTML = uploadedCerts.map(cert => {
           const isImg = cert.file_type === 'image' || /\.(png|jpe?g|webp)$/i.test(cert.file_url || '');
           const isPdf = cert.file_type === 'pdf' || /\.pdf$/i.test(cert.file_url || '');
           const url = resolveUrl(cert.file_url);
           const typeStr = isImg ? 'image' : (isPdf ? 'pdf' : 'doc');
           return `
-          <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4 text-left">
-            <div class="space-y-2.5">
+          <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4 text-left h-full">
+            <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-semibold text-blue-800 dark:text-blue-400">${esc(cert.date)}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPdf ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'}">${isPdf ? 'Dokumen PDF' : 'Gambar'}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPdf ? 'bg-amber-50 text-amber-800 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60' : 'bg-teal-50 text-teal-800 border border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60'}">${isPdf ? 'Dokumen PDF' : 'Gambar'}</span>
               </div>
               <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${esc(cert.title)}</h3>
-              <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.72] max-w-[65ch] text-justify">${esc(cert.desc)}</p>
+              <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.72] text-justify">${esc(cert.desc)}</p>
               ${isImg ? `
                 <div class="pt-2">
                   <img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(cert.file_url)}')" alt="${escAttr(cert.title)}" onclick="openFileViewer('${escAttr(cert.title)}', '${escAttr(cert.file_url)}', 'image')" class="w-full h-44 object-cover rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-95 transition" />
                 </div>
               ` : ''}
             </div>
-            <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-slate-500 dark:text-slate-400">${esc(cert.issuer)}</span>
+            <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${esc(cert.issuer)}</span>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="openFileViewer('${escAttr(cert.title)}', '${escAttr(cert.file_url)}', '${typeStr}')" class="px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 text-white text-xs font-semibold transition">
                   ${isPdf ? 'Lihat PDF' : 'Lihat Sertifikat'}
@@ -1080,16 +1159,16 @@
         const isPdf = doc.file_type === 'pdf' || /\.pdf$/i.test(doc.file_url || '');
         const url = resolveUrl(doc.file_url);
         return `
-        <article class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4 text-left">
-          <div class="space-y-2">
+        <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4 text-left h-full">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">${esc(doc.category || 'Dokumen')}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono uppercase">${isPdf ? 'PDF' : (isImg ? 'GAMBAR' : 'DOKUMEN')}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono uppercase">${isPdf ? 'PDF' : (isImg ? 'GAMBAR' : 'DOKUMEN')}</span>
             </div>
             <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${esc(doc.title)}</h3>
             ${doc.desc ? `<p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.7] text-justify">${esc(doc.desc)}</p>` : ''}
           </div>
-          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
             <span class="text-xs text-slate-400 truncate max-w-[180px]">${esc(doc.file_name || '')}</span>
             <div class="flex items-center gap-2 shrink-0">
               ${(isImg || isPdf) ? `<button type="button" onclick="openFileViewer('${escAttr(doc.title)}', '${escAttr(doc.file_url)}', '${isImg ? 'image' : 'pdf'}')" class="px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold">Lihat</button>` : ''}
@@ -1100,10 +1179,10 @@
       }).join('');
 
       document.getElementById('skillsGrid').innerHTML = Object.entries(DATA.skills || {}).map(([group, items]) => `
-        <div class="card-surface rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm text-left space-y-3.5">
-          <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">${esc(group)}</h3>
+        <div class="card-surface rounded-2xl p-5 sm:p-6 text-left space-y-4 h-full">
+          <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white pb-2.5 border-b border-slate-100 dark:border-slate-800/80">${esc(group)}</h3>
           <div class="flex flex-wrap gap-2">
-            ${items.map(item => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs font-medium">${esc(item)}</span>`).join('')}
+            ${items.map(item => `<span class="px-2.5 py-1 rounded-lg bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-medium">${esc(item)}</span>`).join('')}
           </div>
         </div>
       `).join('');
@@ -1334,7 +1413,6 @@
       return { path: repoPath, type: fileType, name: file.name };
     }
 
-    // Perbaikan penuh fungsi buka/tutup Panel Sandi
     function openSandiModal() {
       const m = document.getElementById('sandiModal');
       m.classList.remove('hidden');
@@ -1348,7 +1426,6 @@
       m.classList.add('hidden');
     }
 
-    // Tutup modal dengan tombol Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeSandiModal();
