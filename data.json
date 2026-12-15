@@ -1,0 +1,206 @@
+{
+  "profile": {
+    "name": "Sandi Yudha",
+    "role": "Mahasiswa S1 Teknologi Informasi (Semester 7) • Pengembangan Sistem & Inovasi Teknologi",
+    "location": "Jl. Kp Malang, Jakarta Barat 11850",
+    "phone": "089681247609",
+    "whatsappNumber": "6289681247609",
+    "email": "yudhasandi483@gmail.com",
+    "github": "https://github.com/SandiYudhaa",
+    "gpa": "3.46 / 4.00",
+    "summary": "Saya adalah mahasiswa aktif (Semester 7) Program Studi Teknologi Informasi Universitas Darma Persada yang memiliki minat di bidang pengembangan sistem serta inovasi teknologi. Dengan dasar pengetahuan teknis yang kuat dan semangat untuk terus belajar, saya siap untuk berkontribusi secara aktif dalam proyek-proyek strategis melalui penerapan solusi teknologi yang kreatif dan terukur.",
+    "photo_url": "",
+    "cv_url": "",
+    "cv_name": ""
+  },
+  "experiences": [
+    {
+      "role": "Surveyor (Freelance)",
+      "company": "PT. Teleperformance Indonesia — Proyek TikTok",
+      "period": "November 2025 – September 2026",
+      "points": [
+        "Mendatangi lokasi usaha atau titik lapangan yang telah ditentukan pada sistem aplikasi.",
+        "Mengambil dokumentasi foto bagian luar dan dalam bangunan secara akurat sesuai standar kualitas.",
+        "Memvalidasi kelengkapan dan kesesuaian data lapangan sebelum dikirimkan ke perusahaan dengan kedisiplinan tinggi secara mandiri."
+      ]
+    },
+    {
+      "role": "Picker (Daily Worker)",
+      "company": "Pergudangan Shopee",
+      "period": "Oktober 2024 – Juli 2025",
+      "points": [
+        "Mengambil barang pengiriman di area pergudangan secara cepat dan teliti berdasarkan nomor resi.",
+        "Menyortir resi pengiriman sesuai kategori dan jenis produk untuk menjaga kelancaran alur logistik.",
+        "Mengelompokkan paket berdasarkan kesamaan produk guna meminimalkan kesalahan pengiriman."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitas Darma Persada",
+      "degree": "S1 Teknologi Informasi",
+      "period": "2023 – Sekarang",
+      "score": "IPK: 3.46 / 4.00"
+    },
+    {
+      "institution": "SMAS Al-Huda Islamic Education Center Metropolitan",
+      "degree": "Ilmu Pengetahuan Alam (IPA)",
+      "period": "2018 – 2021",
+      "score": "Nilai Akhir: 81,67 / 100"
+    }
+  ],
+  "award": {
+    "title": "Penerima Beasiswa KIP-Kuliah",
+    "period": "Agustus 2023",
+    "desc": "Terpilih sebagai penerima program beasiswa unggulan pemerintah untuk pendidikan tinggi. Dukungan ini menjadi motivasi utama untuk terus berinovasi, berkarya kreatif, dan menciptakan solusi digital yang berdampak luas serta berkelanjutan di bidang Teknologi Informasi."
+  },
+  "projects": [
+    {
+      "id": "proj_kereta",
+      "category": "Pemrograman Web Lanjutan",
+      "title": "Sistem Pemesanan Tiket Kereta Online",
+      "period": "Juli 2025",
+      "tech": [
+        "PHP",
+        "MySQL",
+        "Bootstrap",
+        "HTML/CSS"
+      ],
+      "summary": "Aplikasi web pemesanan tiket kereta api berbasis PHP dan MySQL sebagai proyek UAS Pemrograman Web Lanjutan dengan antarmuka responsif di semua perangkat.",
+      "highlights": [
+        "Sistem login & registrasi pengguna dilengkapi enkripsi password.",
+        "Pencarian jadwal kereta dengan filter rute, tanggal, dan kelas perjalanan.",
+        "Alur pemesanan tiket lengkap, riwayat transaksi detail, dashboard data kereta, serta fitur testimoni dan rating perjalanan."
+      ],
+      "repo": "https://github.com/SandiYudhaa"
+    },
+    {
+      "id": "proj_iot",
+      "category": "Internet of Things (IoT)",
+      "title": "Smart Parking System Berbasis Arduino",
+      "period": "Januari 2025",
+      "tech": [
+        "Arduino",
+        "C++",
+        "LCD I2C",
+        "Servo",
+        "Sensor Obstacle"
+      ],
+      "summary": "Sistem parkir pintar otomatis sebagai proyek UAS Mikroprosesor dan Mikrokontroler untuk memantau ketersediaan slot dan mengendalikan palang parkir.",
+      "highlights": [
+        "Mendeteksi kendaraan masuk dan keluar secara otomatis menggunakan dua sensor obstacle.",
+        "Menghitung serta menampilkan jumlah slot parkir tersisa maupun notifikasi parkir penuh pada layar LCD I2C.",
+        "Menggerakkan motor servo untuk membuka dan menutup palang parkir secara otomatis sesuai status sensor."
+      ],
+      "repo": "https://github.com/SandiYudhaa"
+    }
+  ],
+  "organizations": [
+    {
+      "role": "Anggota Divisi Komunikasi dan Informasi (KOMINFO)",
+      "org": "Himpunan Mahasiswa Teknologi Informasi (HIMIFDA)",
+      "period": "Juli 2025 – Sekarang",
+      "desc": "Berkontribusi dalam perencanaan dan pelaksanaan program kerja divisi, mengelola informasi, komunikasi internal, layanan monitoring, serta publikasi dan penyebaran informasi."
+    },
+    {
+      "role": "Anggota Divisi Ilmu Pengetahuan dan Teknologi (IPTEK)",
+      "org": "Himpunan Mahasiswa Teknologi Informasi (HIMIFDA)",
+      "period": "Agustus 2024 – Juli 2025",
+      "desc": "Berkontribusi dalam perencanaan dan pelaksanaan program kerja divisi, termasuk diskusi dan workshop untuk meningkatkan kompetensi mahasiswa di bidang Teknologi Informasi."
+    }
+  ],
+  "committees": [
+    {
+      "role": "Ketua Divisi Humas Publikasi dan Dokumentasi (HPD)",
+      "event": "Musyawarah Umum Anggota HIMIFDA",
+      "period": "Juli 2025",
+      "desc": "Memimpin perencanaan strategi publikasi, pembagian tugas anggota untuk menghubungi alumni, mendesain poster menggunakan Canva, dan mengelola publikasi konten ke Instagram."
+    },
+    {
+      "role": "Anggota Divisi Humas Publikasi dan Dokumentasi (HPD)",
+      "event": "Kuliah Umum Teknologi Informasi",
+      "period": "Mei 2025",
+      "desc": "Mempromosikan kegiatan, menyiapkan poster dan banner, mendokumentasikan jalannya acara, serta mengarsipkan dokumentasi dengan rapi untuk laporan dan evaluasi."
+    },
+    {
+      "role": "Ketua Divisi Konsumsi",
+      "event": "Seminar Nasional HIMIFDA — Grha Wira Bhakti UNSADA",
+      "period": "Januari 2025",
+      "desc": "Bertanggung jawab penuh atas perencanaan, pengelolaan anggaran, serta distribusi makanan dan minuman sesuai jadwal dan kebutuhan khusus peserta."
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert_ccna",
+      "title": "CCNA: Switching, Routing, and Wireless Essentials",
+      "issuer": "Cisco Networking Academy",
+      "date": "Juli 2026",
+      "desc": "Mempelajari konfigurasi perangkat switch dan router, penerapan protokol routing, manajemen jaringan wireless, serta troubleshooting jaringan berskala enterprise.",
+      "file_url": "",
+      "file_type": "",
+      "file_name": ""
+    },
+    {
+      "id": "cert_intro_ds",
+      "title": "Introduction to Data Science",
+      "issuer": "Data Science Certification",
+      "date": "Mei 2026",
+      "desc": "Menyelesaikan konsep dasar statistik, analisis eksploratif data, serta penerapan machine learning untuk menggali wawasan dan solusi berbasis data.",
+      "file_url": "",
+      "file_type": "",
+      "file_name": ""
+    },
+    {
+      "id": "cert_ds101",
+      "title": "Data Science 101",
+      "issuer": "Data Science Certification",
+      "date": "April 2026",
+      "desc": "Mempelajari pengantar ilmu data, statistik dasar, analisis eksploratif, serta pemanfaatan machine learning dan AI untuk operasional bisnis dan teknologi.",
+      "file_url": "",
+      "file_type": "",
+      "file_name": ""
+    },
+    {
+      "id": "cert_ite",
+      "title": "IT Essentials: PC Hardware and Software",
+      "issuer": "Cisco Networking Academy",
+      "date": "Maret 2024",
+      "desc": "Mempelajari arsitektur PC hardware, sistem software, troubleshooting, serta dasar-dasar operasional Teknologi Informasi dan teknisi komputer.",
+      "file_url": "",
+      "file_type": "",
+      "file_name": ""
+    }
+  ],
+  "documents": [],
+  "skills": {
+    "Hardskill": [
+      "HTML / CSS",
+      "PHP (Intermediate)",
+      "C++ (Basic)",
+      "MySQL",
+      "Bootstrap",
+      "Arduino / IoT"
+    ],
+    "Perangkat Lunak": [
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Microsoft PowerPoint",
+      "Canva",
+      "KineMaster",
+      "CapCut"
+    ],
+    "Bahasa": [
+      "Bahasa Indonesia (Native)",
+      "Bahasa Inggris (Basic)",
+      "Bahasa Jepang (Basic)"
+    ],
+    "Soft Skills": [
+      "Kepemimpinan",
+      "Mudah Beradaptasi",
+      "Berpikir Kritis",
+      "Analitis",
+      "Problem Solving",
+      "Manajemen Waktu"
+    ]
+  }
+}
