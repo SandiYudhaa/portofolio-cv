@@ -6,6 +6,7 @@
   <title>Sandi Yudha — Portofolio & CV Resmi</title>
   <meta name="description" content="Portofolio dan Curriculum Vitae resmi Sandi Yudha, Mahasiswa S1 Teknologi Informasi Universitas Darma Persada." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -678,33 +679,35 @@
   </footer>
 
   <!-- MODAL PRATINJAU BERKAS (SERTIFIKAT / DOKUMEN) -->
-  <div id="fileViewerModal" onclick="if(event.target===this) closeFileViewer()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <h3 id="viewerTitle" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">Pratinjau Berkas</h3>
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="viewerDownload" href="#" download class="px-3.5 py-1.5 rounded-lg bg-blue-800 text-white text-xs font-semibold hover:bg-blue-900 transition">Unduh Berkas</a>
+  <div id="fileViewerModal" onclick="if(event.target===this) closeFileViewer()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 sm:gap-3">
+        <h3 id="viewerTitle" class="font-display font-bold text-xs sm:text-base text-slate-900 dark:text-white truncate min-w-0">Pratinjau Berkas</h3>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a id="viewerOpenTab" href="#" target="_blank" rel="noopener" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-blue-600 transition">Buka</a>
+          <a id="viewerDownload" href="#" download class="px-3 sm:px-3.5 py-1.5 rounded-lg bg-blue-800 text-white text-xs font-semibold hover:bg-blue-900 transition">Unduh</a>
           <button type="button" onclick="closeFileViewer()" aria-label="Tutup" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">✕</button>
         </div>
       </div>
-      <div id="viewerBody" class="p-3 sm:p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[58vh]"></div>
+      <div id="viewerBody" class="p-3 sm:p-5 overflow-y-auto flex-1 bg-slate-100 dark:bg-slate-950 min-h-[58dvh]"></div>
     </div>
   </div>
 
   <!-- MODAL CV RESMI (HANYA MENAMPILKAN BERKAS CV HASIL UNGGAHAN) -->
-  <div id="cvModal" onclick="if(event.target===this) closeCvModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+  <div id="cvModal" onclick="if(event.target===this) closeCvModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 sm:gap-3">
         <div class="min-w-0">
-          <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">Curriculum Vitae (CV)</h3>
+          <h3 class="font-display font-bold text-xs sm:text-base text-slate-900 dark:text-white truncate">Curriculum Vitae (CV)</h3>
           <p id="cvFileSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="downloadUploadedCvBtn" href="#" target="_blank" download class="hidden px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unduh CV</a>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a id="openCvTabBtn" href="#" target="_blank" rel="noopener" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-blue-600 transition">Buka</a>
+          <a id="downloadUploadedCvBtn" href="#" target="_blank" download class="hidden px-3 sm:px-3.5 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unduh CV</a>
           <button type="button" onclick="closeCvModal()" aria-label="Tutup" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">✕</button>
         </div>
       </div>
-      <div id="cvViewerBody" class="p-4 sm:p-6 overflow-auto bg-slate-100 dark:bg-slate-950 flex-1 flex items-center justify-center min-h-[60vh]"></div>
+      <div id="cvViewerBody" class="p-3 sm:p-5 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex-1 min-h-[60dvh]"></div>
     </div>
   </div>
 
@@ -1524,20 +1527,120 @@
       enhanceVisualEffects();
     }
 
+    // Perender PDF Lintas Perangkat (Android, iOS, & Desktop) menggunakan PDF.js
+    async function renderPdfIntoContainer(containerEl, primaryUrl, origPath, label) {
+      const renderToken = String(Date.now() + Math.random());
+      containerEl.dataset.pdfToken = renderToken;
+      containerEl.innerHTML = `
+        <div class="min-h-[50dvh] flex flex-col items-center justify-center gap-3 text-center p-6">
+          <div class="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin"></div>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Memuat pratinjau dokumen PDF...</p>
+        </div>
+      `;
+
+      const fallbackCard = (fileUrl) => `
+        <div class="min-h-[50dvh] flex items-center justify-center p-4">
+          <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center space-y-4 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="space-y-1">
+              <p class="font-display font-bold text-sm text-slate-900 dark:text-white break-words">${esc(label || 'Dokumen PDF')}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Pratinjau langsung tidak dapat dimuat pada peramban ini. Buka langsung atau unduh berkas di bawah.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <a href="${escAttr(fileUrl)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Buka di Tab Baru</a>
+              <a href="${escAttr(fileUrl)}" download class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-blue-600 transition">Unduh PDF</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (typeof pdfjsLib === 'undefined') {
+        containerEl.innerHTML = fallbackCard(primaryUrl);
+        return;
+      }
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      async function loadPdfDoc(urlToTry) {
+        const loadingTask = pdfjsLib.getDocument({ url: urlToTry, withCredentials: false });
+        return await loadingTask.promise;
+      }
+
+      let pdfDoc = null;
+      let activeUrl = primaryUrl;
+      try {
+        pdfDoc = await loadPdfDoc(primaryUrl);
+      } catch (e1) {
+        const rawUrl = origPath ? getRawGhUrl(origPath) : '';
+        if (rawUrl && rawUrl !== primaryUrl) {
+          try {
+            pdfDoc = await loadPdfDoc(rawUrl);
+            activeUrl = rawUrl;
+          } catch (e2) {
+            pdfDoc = null;
+          }
+        }
+      }
+
+      if (containerEl.dataset.pdfToken !== renderToken) return;
+
+      if (!pdfDoc) {
+        containerEl.innerHTML = fallbackCard(activeUrl);
+        return;
+      }
+
+      const pagesWrap = document.createElement('div');
+      pagesWrap.className = 'w-full max-w-3xl mx-auto flex flex-col items-center gap-3 sm:gap-4 pb-2';
+      containerEl.innerHTML = '';
+      containerEl.appendChild(pagesWrap);
+
+      const availWidth = Math.max(260, Math.min(containerEl.clientWidth - 24, 780));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+        if (containerEl.dataset.pdfToken !== renderToken) return;
+        const page = await pdfDoc.getPage(pageNum);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const cssScale = availWidth / baseViewport.width;
+        const viewport = page.getViewport({ scale: cssScale * dpr });
+
+        const pageCard = document.createElement('div');
+        pageCard.className = 'w-full rounded-xl overflow-hidden bg-white shadow-md border border-slate-200/80 dark:border-slate-800';
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.width = '100%';
+        canvas.style.height = 'auto';
+        canvas.style.display = 'block';
+
+        pageCard.appendChild(canvas);
+        pagesWrap.appendChild(pageCard);
+
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+      }
+    }
+
     // Viewer Publik
     function openFileViewer(title, origPath, fileType) {
       const url = resolveUrl(origPath);
       document.getElementById('viewerTitle').textContent = title;
       document.getElementById('viewerDownload').href = url;
+      document.getElementById('viewerOpenTab').href = url;
       const body = document.getElementById('viewerBody');
+      const modal = document.getElementById('fileViewerModal');
+      modal.classList.replace('hidden', 'flex');
+
       if (fileType === 'pdf') {
-        body.innerHTML = `<iframe src="${escAttr(url)}" class="w-full h-[72vh] rounded-lg bg-white border-0"></iframe>`;
+        renderPdfIntoContainer(body, url, origPath, title);
       } else if (fileType === 'image') {
-        body.innerHTML = `<img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(origPath)}')" alt="${escAttr(title)}" class="max-h-[75vh] max-w-full rounded-lg shadow-md object-contain" />`;
+        body.innerHTML = `<div class="min-h-[55dvh] flex items-center justify-center"><img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(origPath)}')" alt="${escAttr(title)}" class="max-h-[76dvh] max-w-full rounded-xl shadow-md object-contain" /></div>`;
       } else {
-        body.innerHTML = `<div class="text-center space-y-3 p-6"><p class="text-sm text-slate-600 dark:text-slate-300">Berkas siap diunduh.</p><a href="${escAttr(url)}" download class="inline-block px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-semibold">Unduh Berkas</a></div>`;
+        body.innerHTML = `<div class="min-h-[50dvh] flex flex-col items-center justify-center text-center space-y-3 p-6"><p class="text-sm text-slate-600 dark:text-slate-300">Berkas siap diunduh.</p><a href="${escAttr(url)}" download class="inline-block px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-semibold">Unduh Berkas</a></div>`;
       }
-      document.getElementById('fileViewerModal').classList.replace('hidden', 'flex');
     }
     function closeFileViewer() {
       const m = document.getElementById('fileViewerModal');
@@ -1549,14 +1652,17 @@
     function openCvModal() {
       const p = DATA.profile;
       const dlBtn = document.getElementById('downloadUploadedCvBtn');
+      const openTabBtn = document.getElementById('openCvTabBtn');
       const subtitle = document.getElementById('cvFileSubtitle');
       const body = document.getElementById('cvViewerBody');
+      const modal = document.getElementById('cvModal');
 
       if (!p.cv_url) {
         dlBtn.classList.add('hidden');
+        openTabBtn.classList.add('hidden');
         subtitle.textContent = 'Belum tersedia';
         body.innerHTML = `
-          <div class="text-center space-y-2 p-8 max-w-md">
+          <div class="min-h-[50dvh] flex flex-col items-center justify-center text-center space-y-2 p-8 max-w-md mx-auto">
             <div class="w-12 h-12 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
@@ -1564,6 +1670,7 @@
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Berkas Curriculum Vitae belum diunggah oleh pemilik portofolio.</p>
           </div>
         `;
+        modal.classList.replace('hidden', 'flex');
       } else {
         const url = resolveUrl(p.cv_url);
         const isPdf = /\.pdf$/i.test(p.cv_url);
@@ -1571,15 +1678,19 @@
 
         dlBtn.href = url;
         dlBtn.classList.remove('hidden');
+        openTabBtn.href = url;
+        openTabBtn.classList.remove('hidden');
         subtitle.textContent = p.cv_name || p.cv_url;
 
+        modal.classList.replace('hidden', 'flex');
+
         if (isPdf) {
-          body.innerHTML = `<iframe src="${escAttr(url)}" class="w-full h-[74vh] rounded-lg bg-white border-0 shadow-sm"></iframe>`;
+          renderPdfIntoContainer(body, url, p.cv_url, p.cv_name || 'Curriculum Vitae');
         } else if (isImg) {
-          body.innerHTML = `<img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(p.cv_url)}')" alt="CV ${escAttr(p.name)}" class="max-h-[75vh] max-w-full rounded-lg shadow-md object-contain" />`;
+          body.innerHTML = `<div class="min-h-[55dvh] flex items-center justify-center"><img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(p.cv_url)}')" alt="CV ${escAttr(p.name)}" class="max-h-[76dvh] max-w-full rounded-xl shadow-md object-contain" /></div>`;
         } else {
           body.innerHTML = `
-            <div class="text-center space-y-3 p-8">
+            <div class="min-h-[50dvh] flex flex-col items-center justify-center text-center space-y-3 p-8">
               <p class="font-display font-semibold text-sm text-slate-800 dark:text-slate-200">${esc(p.cv_name || 'Curriculum Vitae')}</p>
               <p class="text-xs text-slate-500 dark:text-slate-400">Pratinjau tidak tersedia untuk format ini. Gunakan tombol unduh untuk membuka berkas.</p>
               <a href="${escAttr(url)}" download class="inline-block px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unduh Berkas CV</a>
@@ -1587,8 +1698,6 @@
           `;
         }
       }
-
-      document.getElementById('cvModal').classList.replace('hidden', 'flex');
     }
 
     function closeCvModal() {
