@@ -41,20 +41,7 @@
         radial-gradient(at 50% 100%, rgba(30, 41, 59, 0.36) 0px, transparent 55%);
     }
 
-    /* Pola garis tipis struktural */
-    .bg-subtle-grid {
-      background-size: 56px 56px;
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.22) 72%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.22) 72%, transparent 100%);
-    }
-    .dark .bg-subtle-grid {
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.048) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.048) 1px, transparent 1px);
-    }
+
 
     /* Sistem Kartu Premium: kedalaman berlapis, garis aksen atas halus, dan transisi elegan */
     .card-surface {
@@ -323,28 +310,23 @@
       100% { transform: translate3d(-1%, 1%, 0) rotate(-3deg) scale(1.02); }
     }
 
-    /* Lapisan 2: Spotlight Grid Interaktif (Mengikuti Kursor) */
-    .spotlight-grid {
+    /* Lapisan 2: Ambient Cursor Glow (Cahaya Lembut Mengikuti Kursor/Sentuhan di Latar Polos) */
+    .cursor-ambient-glow {
       position: fixed;
       inset: 0;
       z-index: -9;
       pointer-events: none;
       --mx: 50vw;
       --my: 30vh;
-      --grid-alpha: 0;
-      opacity: var(--grid-alpha);
-      transition: opacity 0.35s ease;
-      background-size: 56px 56px;
-      background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.18) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(13, 148, 136, 0.16) 1px, transparent 1px);
-      mask-image: radial-gradient(280px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 80%);
-      -webkit-mask-image: radial-gradient(280px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 80%);
+      --glow-alpha: 0;
+      opacity: var(--glow-alpha);
+      transition: opacity 0.4s ease;
+      background:
+        radial-gradient(420px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.12), rgba(13, 148, 136, 0.06) 45%, transparent 72%);
     }
-    .dark .spotlight-grid {
-      background-image:
-        linear-gradient(to right, rgba(96, 165, 250, 0.24) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(45, 212, 191, 0.20) 1px, transparent 1px);
+    .dark .cursor-ambient-glow {
+      background:
+        radial-gradient(460px circle at var(--mx) var(--my), rgba(59, 130, 246, 0.18), rgba(20, 184, 166, 0.09) 45%, transparent 74%);
     }
 
     /* Lapisan 3 & 4: Canvas Partikel Jaringan + Atmosfer Terang/Gelap */
@@ -359,7 +341,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .aurora-mesh,
-      .spotlight-grid,
+      .cursor-ambient-glow,
       #bgEffectsCanvas {
         animation: none !important;
         transition: none !important;
@@ -400,11 +382,8 @@
     <div class="ambient-orb orb-3"></div>
   </div>
 
-  <!-- Lapisan Pola Latar Belakang -->
-  <div class="fixed inset-0 -z-10 pointer-events-none bg-subtle-grid"></div>
-
-  <!-- Lapisan 2: Spotlight Grid Interaktif -->
-  <div id="spotlightGrid" class="spotlight-grid" aria-hidden="true"></div>
+  <!-- Lapisan 2: Ambient Cursor Glow (Polos, Tanpa Kotak Grid) -->
+  <div id="cursorAmbientGlow" class="cursor-ambient-glow" aria-hidden="true"></div>
 
   <!-- Lapisan 3 & 4: Canvas Partikel Jaringan + Bintang/Partikel Cahaya -->
   <canvas id="bgEffectsCanvas" aria-hidden="true"></canvas>
@@ -2207,27 +2186,43 @@
     // =========================================================================
     (function initBackgroundEngine() {
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const gridEl = document.getElementById('spotlightGrid');
+      const glowEl = document.getElementById('cursorAmbientGlow');
       const canvas = document.getElementById('bgEffectsCanvas');
 
       const pointer = { x: -9999, y: -9999, active: false };
+
+      const pulses = [];
 
       function onPointerMove(e) {
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         pointer.active = true;
-        if (gridEl && !reducedMotion) {
-          gridEl.style.setProperty('--mx', `${e.clientX}px`);
-          gridEl.style.setProperty('--my', `${e.clientY}px`);
-          gridEl.style.setProperty('--grid-alpha', '1');
+        if (glowEl && !reducedMotion) {
+          glowEl.style.setProperty('--mx', `${e.clientX}px`);
+          glowEl.style.setProperty('--my', `${e.clientY}px`);
+          glowEl.style.setProperty('--glow-alpha', '1');
+        }
+      }
+      function onPointerDown(e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        if (glowEl && !reducedMotion) {
+          glowEl.style.setProperty('--mx', `${e.clientX}px`);
+          glowEl.style.setProperty('--my', `${e.clientY}px`);
+          glowEl.style.setProperty('--glow-alpha', '1');
+        }
+        if (!reducedMotion && pulses.length < 5) {
+          pulses.push({ x: e.clientX, y: e.clientY, r: 8, maxR: 170, alpha: 0.45 });
         }
       }
       function onPointerLeave() {
         pointer.active = false;
-        if (gridEl) gridEl.style.setProperty('--grid-alpha', '0');
+        if (glowEl) glowEl.style.setProperty('--glow-alpha', '0');
       }
 
       window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerdown', onPointerDown, { passive: true });
       window.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
       if (!canvas || reducedMotion) return;
@@ -2438,6 +2433,24 @@
               ctx.stroke();
             }
           }
+        }
+
+        // Gelombang riak interaktif saat layar diklik/disentuh
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          p.r += 3.6;
+          p.alpha *= 0.945;
+          if (p.alpha <= 0.015 || p.r >= p.maxR) {
+            pulses.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = dark
+            ? `rgba(56, 189, 248, ${p.alpha.toFixed(3)})`
+            : `rgba(37, 99, 235, ${(p.alpha * 0.65).toFixed(3)})`;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.stroke();
         }
 
         rafId = requestAnimationFrame(draw);
