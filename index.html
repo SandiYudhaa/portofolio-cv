@@ -396,10 +396,15 @@
 
     .nav-pill-link {
       position: relative;
-      padding: 0.42rem 0.72rem;
+      padding: 0.38rem 0.48rem;
       border-radius: 0.6rem;
       transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
       white-space: nowrap;
+    }
+    @media (min-width: 1120px) {
+      .nav-pill-link {
+        padding: 0.42rem 0.72rem;
+      }
     }
     .nav-pill-link:hover {
       color: #1d4ed8;
@@ -474,8 +479,8 @@
   <canvas id="bgEffectsCanvas" aria-hidden="true"></canvas>
 
   <!-- Navbar Sticky -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#060A13]/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#060A13]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 xl:px-8 h-16 flex items-center justify-between gap-2">
       <a href="#profil" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 group">
         <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-800 to-teal-700 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">SY</span>
         <div class="leading-tight text-left min-w-0">
@@ -484,7 +489,7 @@
         </div>
       </a>
 
-      <nav id="desktopNav" class="hidden lg:flex items-center gap-0.5 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200/70 dark:border-slate-800/80 text-[12.5px] xl:text-[13px] font-medium text-slate-600 dark:text-slate-300">
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-0 xl:gap-0.5 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200/70 dark:border-slate-800/80 text-[12px] xl:text-[13px] font-medium text-slate-600 dark:text-slate-300">
         <a href="#profil" data-nav="profil" class="nav-pill-link is-active">Profil</a>
         <a href="#pengalaman" data-nav="pengalaman" class="nav-pill-link">Pengalaman</a>
         <a href="#proyek" data-nav="proyek" class="nav-pill-link">Proyek</a>
@@ -500,7 +505,7 @@
           <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button type="button" onclick="openCvModal()" class="btn-interactive btn-shimmer h-9 px-3 sm:px-3.5 rounded-xl bg-gradient-to-r from-blue-800 to-blue-700 hover:from-blue-900 hover:to-blue-800 dark:from-blue-600 dark:to-blue-500 text-white text-xs font-semibold tracking-wide shadow-sm hover:shadow whitespace-nowrap inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 shrink-0 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <svg class="w-3.5 h-3.5 shrink-0 hidden xl:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           <span><span class="hidden sm:inline">Lihat </span>CV</span>
         </button>
         <button type="button" onclick="openSandiModal()" id="sandiNavBtn" title="Manajemen Portofolio" class="btn-interactive h-9 px-2.5 sm:px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-700 dark:hover:border-blue-400 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs">
@@ -700,7 +705,7 @@
         <p class="font-mono text-[11px] uppercase tracking-widest text-blue-800 dark:text-blue-400 font-semibold">Kompetensi</p>
         <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white mt-1">Kemampuan Teknis &amp; Non-Teknis</h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch" id="skillsGrid"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-stretch" id="skillsGrid"></div>
     </section>
 
     <!-- KONTAK -->
@@ -1648,14 +1653,44 @@
         </article>`;
       }).join('');
 
-      document.getElementById('skillsGrid').innerHTML = Object.entries(DATA.skills || {}).map(([group, items]) => `
-        <div class="card-surface rounded-2xl p-5 sm:p-6 text-left space-y-4 h-full">
-          <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white pb-2.5 border-b border-slate-100 dark:border-slate-800/80">${esc(group)}</h3>
-          <div class="flex flex-wrap gap-2">
-            ${items.map(item => `<span class="px-2.5 py-1 rounded-lg bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-medium">${esc(item)}</span>`).join('')}
+      const skillMeta = {
+        'Hardskill': {
+          accent: 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border-blue-200/70 dark:border-blue-800/60',
+          icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+        },
+        'Perangkat Lunak': {
+          accent: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border-teal-200/70 dark:border-teal-800/60',
+          icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+        },
+        'Bahasa': {
+          accent: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-800/60',
+          icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+        },
+        'Soft Skills': {
+          accent: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/60',
+          icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+        }
+      };
+
+      document.getElementById('skillsGrid').innerHTML = Object.entries(DATA.skills || {}).map(([group, items]) => {
+        const meta = skillMeta[group] || {
+          accent: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+          icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>'
+        };
+        return `
+        <div class="card-surface rounded-2xl p-4 sm:p-5 text-left flex flex-col gap-3.5 h-full">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl border ${meta.accent} flex items-center justify-center shrink-0">${meta.icon}</span>
+              <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${esc(group)}</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">${items.length}</span>
           </div>
-        </div>
-      `).join('');
+          <div class="flex flex-wrap gap-1.5 sm:gap-2 content-start">
+            ${items.map(item => `<span class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 text-xs font-medium leading-tight whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/50 hover:bg-blue-50/70 dark:hover:bg-blue-950/50 hover:text-blue-800 dark:hover:text-blue-300">${esc(item)}</span>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
 
       if (GH_CONFIG) renderSandiPanelContent();
       enhanceVisualEffects();
