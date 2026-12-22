@@ -6,7 +6,7 @@
   <title>Sandi Yudha — Portofolio & CV Resmi</title>
   <meta name="description" content="Portofolio dan Curriculum Vitae resmi Sandi Yudha, Mahasiswa S1 Teknologi Informasi Universitas Darma Persada." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -716,8 +716,8 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Panel Manajemen Portofolio</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Pengelolaan berkas CV, foto profil, sertifikat, dokumen pendukung, dan biodata.</p>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Manajemen Portofolio</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pengelolaan berkas CV, foto profil, sertifikat, dokumen pendukung, dan biodata.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="sandiLogoutBtn" type="button" onclick="sandiLogout()" class="hidden px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-50 dark:hover:bg-red-950/40 transition">Keluar</button>
@@ -726,33 +726,33 @@
       </div>
 
       <!-- AUTENTIKASI PEMILIK -->
-      <div id="sandiLoginView" class="p-5 sm:p-8 max-w-xl mx-auto w-full space-y-4 text-left overflow-y-auto">
+      <div id="sandiLoginView" class="p-5 sm:p-7 max-w-lg mx-auto w-full space-y-4 text-left overflow-y-auto">
         <div id="loginErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-xs text-red-700 dark:text-red-300 leading-relaxed font-medium"></div>
 
-        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          Akses ini khusus untuk pemilik situs guna menyinkronkan berkas dan pembaruan data secara langsung ke repositori GitHub.
-        </p>
+        <div class="px-3.5 py-2.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60 text-xs text-blue-900 dark:text-blue-200 leading-relaxed font-medium">
+          Akses ini khusus untuk pemilik situs (Sandi Yudha).
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Username GitHub</label>
-            <input id="ghOwnerInput" type="text" value="SandiYudhaa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Username GitHub</label>
+            <input id="ghOwnerInput" type="text" placeholder="Masukkan Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Repositori</label>
-            <input id="ghRepoInput" type="text" value="portofolio-cv" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Folder</label>
+            <input id="ghRepoInput" type="text" placeholder="Masukkan Nama Folder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Personal Access Token (Contents: Read &amp; Write)</label>
-          <input id="ghTokenInput" type="password" placeholder="github_pat_... atau ghp_..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kode Rahasia</label>
+          <input id="ghTokenInput" type="password" placeholder="Masukkan Kode Rahasia..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
-        <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
-          <input id="rememberTokenChk" type="checkbox" checked class="rounded border-slate-300" />
-          Simpan sesi autentikasi pada peramban ini
+        <label class="flex items-center gap-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 cursor-pointer pt-0.5">
+          <input id="rememberTokenChk" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600" />
+          Simpan Sesi Ini
         </label>
-        <button id="loginSubmitBtn" type="button" onclick="sandiLogin()" class="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold transition">
-          Masuk ke Panel
+        <button id="loginSubmitBtn" type="button" onclick="sandiLogin()" class="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition">
+          Masuk
         </button>
       </div>
 
@@ -1095,6 +1095,11 @@
     function getRawGhUrl(path) {
       const m = DATA.meta || (GH_CONFIG ? { owner: GH_CONFIG.owner, repo: GH_CONFIG.repo, branch: GH_CONFIG.branch || 'main' } : { owner: 'SandiYudhaa', repo: 'portofolio-cv', branch: 'main' });
       return `https://raw.githubusercontent.com/${m.owner}/${m.repo}/${m.branch || 'main'}/${path}`;
+    }
+
+    function getJsDelivrUrl(path) {
+      const m = DATA.meta || (GH_CONFIG ? { owner: GH_CONFIG.owner, repo: GH_CONFIG.repo, branch: GH_CONFIG.branch || 'main' } : { owner: 'SandiYudhaa', repo: 'portofolio-cv', branch: 'main' });
+      return `https://cdn.jsdelivr.net/gh/${m.owner}/${m.repo}@${m.branch || 'main'}/${path}`;
     }
 
     function resolveUrl(path) {
@@ -1527,16 +1532,52 @@
       enhanceVisualEffects();
     }
 
-    // Perender PDF Lintas Perangkat (Android, iOS, & Desktop) menggunakan PDF.js
-    async function renderPdfIntoContainer(containerEl, primaryUrl, origPath, label) {
+    // Perender PDF Lintas Perangkat (Android, iOS, & Desktop) dengan Multi-Sumber Anti Gagal Koneksi
+    async function fetchPdfBytesWithFallback(primaryUrl, origPath) {
+      const candidates = [];
+      if (primaryUrl) candidates.push(primaryUrl);
+      if (origPath && !/^(https?:|blob:|data:)/i.test(origPath)) {
+        const cdnUrl = getJsDelivrUrl(origPath);
+        const rawUrl = getRawGhUrl(origPath);
+        if (!candidates.includes(cdnUrl)) candidates.push(cdnUrl);
+        if (!candidates.includes(rawUrl)) candidates.push(rawUrl);
+      }
+
+      for (const candidateUrl of candidates) {
+        try {
+          const res = await fetch(candidateUrl, { mode: 'cors', cache: 'force-cache' });
+          if (res.ok) {
+            const buf = await res.arrayBuffer();
+            if (buf && buf.byteLength > 100) {
+              return { bytes: new Uint8Array(buf), workingUrl: candidateUrl };
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function renderPdfIntoContainer(containerEl, primaryUrl, origPath, label, btnIds = {}) {
       const renderToken = String(Date.now() + Math.random());
       containerEl.dataset.pdfToken = renderToken;
       containerEl.innerHTML = `
         <div class="min-h-[50dvh] flex flex-col items-center justify-center gap-3 text-center p-6">
           <div class="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin"></div>
-          <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Memuat pratinjau dokumen PDF...</p>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Memuat dokumen PDF...</p>
         </div>
       `;
+
+      const cdnFallbackUrl = (origPath && !/^(https?:|blob:|data:)/i.test(origPath)) ? getJsDelivrUrl(origPath) : primaryUrl;
+
+      // Segera arahkan tombol header ke CDN stabil agar tidak terkena ERR_CONNECTION_RESET saat diklik
+      if (btnIds.openId) {
+        const el = document.getElementById(btnIds.openId);
+        if (el) el.href = cdnFallbackUrl;
+      }
+      if (btnIds.dlId) {
+        const el = document.getElementById(btnIds.dlId);
+        if (el) el.href = cdnFallbackUrl;
+      }
 
       const fallbackCard = (fileUrl) => `
         <div class="min-h-[50dvh] flex items-center justify-center p-4">
@@ -1546,7 +1587,7 @@
             </div>
             <div class="space-y-1">
               <p class="font-display font-bold text-sm text-slate-900 dark:text-white break-words">${esc(label || 'Dokumen PDF')}</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Pratinjau langsung tidak dapat dimuat pada peramban ini. Buka langsung atau unduh berkas di bawah.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Pratinjau langsung tidak dapat dimuat pada peramban ini. Gunakan tombol di bawah untuk membuka atau mengunduh berkas.</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
               <a href="${escAttr(fileUrl)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Buka di Tab Baru</a>
@@ -1556,38 +1597,42 @@
         </div>
       `;
 
-      if (typeof pdfjsLib === 'undefined') {
-        containerEl.innerHTML = fallbackCard(primaryUrl);
+      const fetched = await fetchPdfBytesWithFallback(primaryUrl, origPath);
+      if (containerEl.dataset.pdfToken !== renderToken) return;
+
+      let blobUrl = cdnFallbackUrl;
+      if (fetched) {
+        const blob = new Blob([fetched.bytes], { type: 'application/pdf' });
+        blobUrl = URL.createObjectURL(blob);
+        if (origPath) LOCAL_PREVIEW[origPath] = blobUrl;
+        if (btnIds.openId) {
+          const el = document.getElementById(btnIds.openId);
+          if (el) el.href = blobUrl;
+        }
+        if (btnIds.dlId) {
+          const el = document.getElementById(btnIds.dlId);
+          if (el) el.href = blobUrl;
+        }
+      }
+
+      if (!fetched || typeof pdfjsLib === 'undefined') {
+        containerEl.innerHTML = fallbackCard(blobUrl);
         return;
       }
 
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-      async function loadPdfDoc(urlToTry) {
-        const loadingTask = pdfjsLib.getDocument({ url: urlToTry, withCredentials: false });
-        return await loadingTask.promise;
-      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
 
       let pdfDoc = null;
-      let activeUrl = primaryUrl;
       try {
-        pdfDoc = await loadPdfDoc(primaryUrl);
-      } catch (e1) {
-        const rawUrl = origPath ? getRawGhUrl(origPath) : '';
-        if (rawUrl && rawUrl !== primaryUrl) {
-          try {
-            pdfDoc = await loadPdfDoc(rawUrl);
-            activeUrl = rawUrl;
-          } catch (e2) {
-            pdfDoc = null;
-          }
-        }
+        pdfDoc = await pdfjsLib.getDocument({ data: fetched.bytes }).promise;
+      } catch (err) {
+        pdfDoc = null;
       }
 
       if (containerEl.dataset.pdfToken !== renderToken) return;
 
       if (!pdfDoc) {
-        containerEl.innerHTML = fallbackCard(activeUrl);
+        containerEl.innerHTML = fallbackCard(blobUrl);
         return;
       }
 
@@ -1637,7 +1682,7 @@
       modal.classList.replace('hidden', 'flex');
 
       if (fileType === 'pdf') {
-        renderPdfIntoContainer(body, url, origPath, title);
+        renderPdfIntoContainer(body, url, origPath, title, { openId: 'viewerOpenTab', dlId: 'viewerDownload' });
       } else if (fileType === 'image') {
         body.innerHTML = `<div class="min-h-[55dvh] flex items-center justify-center"><img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(origPath)}')" alt="${escAttr(title)}" class="max-h-[76dvh] max-w-full rounded-xl shadow-md object-contain" /></div>`;
       } else {
@@ -1687,7 +1732,7 @@
         modal.classList.replace('hidden', 'flex');
 
         if (isPdf) {
-          renderPdfIntoContainer(body, url, p.cv_url, p.cv_name || 'Curriculum Vitae');
+          renderPdfIntoContainer(body, url, p.cv_url, p.cv_name || 'Curriculum Vitae', { openId: 'openCvTabBtn', dlId: 'downloadUploadedCvBtn' });
         } else if (isImg) {
           body.innerHTML = `<div class="min-h-[55dvh] flex items-center justify-center"><img src="${escAttr(url)}" onerror="fallbackImg(this, '${escAttr(p.cv_url)}')" alt="CV ${escAttr(p.name)}" class="max-h-[76dvh] max-w-full rounded-xl shadow-md object-contain" /></div>`;
         } else {
@@ -1934,12 +1979,12 @@
       errBox.classList.add('hidden');
 
       if (!owner || !repo || !token) {
-        errBox.textContent = 'Username GitHub, Nama Repositori, dan Personal Access Token wajib diisi.';
+        errBox.textContent = 'Username GitHub, Nama Folder, dan Kode Rahasia wajib diisi.';
         errBox.classList.remove('hidden');
         return;
       }
       if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
-        errBox.textContent = 'Format token tidak valid. Gunakan Personal Access Token yang diawali github_pat_ atau ghp_.';
+        errBox.textContent = 'Format Kode Rahasia tidak valid.';
         errBox.classList.remove('hidden');
         return;
       }
