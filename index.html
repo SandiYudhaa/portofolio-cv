@@ -712,8 +712,8 @@
   </div>
 
   <!-- MODAL PANEL MANAJEMEN PEMILIK -->
-  <div id="sandiModal" onclick="if(event.target===this) closeSandiModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="sandiModal" onclick="if(event.target===this) closeSandiModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Manajemen Portofolio</h3>
@@ -758,36 +758,42 @@
 
       <!-- DASHBOARD MANAJEMEN -->
       <div id="sandiPanelView" class="hidden flex-1 flex flex-col overflow-hidden">
-        <div class="px-5 sm:px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-semibold">
-          <button type="button" onclick="switchTab('cv_foto')" id="tabBtn-cv_foto" class="px-3.5 py-2 rounded-t-lg border-b-2 border-blue-700 text-blue-700 dark:text-blue-400">CV &amp; Foto Profil</button>
-          <button type="button" onclick="switchTab('sertifikat')" id="tabBtn-sertifikat" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">Sertifikat</button>
-          <button type="button" onclick="switchTab('dokumen')" id="tabBtn-dokumen" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">Dokumen Lainnya</button>
-          <button type="button" onclick="switchTab('proyek')" id="tabBtn-proyek" class="px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-slate-500">Proyek &amp; Biodata</button>
+        <div class="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-xs font-semibold">
+            <button type="button" onclick="switchTab('cv_foto')" id="tabBtn-cv_foto" class="px-3 py-2 rounded-lg bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-sm transition text-center truncate">CV &amp; Foto Profil</button>
+            <button type="button" onclick="switchTab('sertifikat')" id="tabBtn-sertifikat" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition text-center truncate">Sertifikat</button>
+            <button type="button" onclick="switchTab('dokumen')" id="tabBtn-dokumen" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition text-center truncate">Dokumen Lainnya</button>
+            <button type="button" onclick="switchTab('proyek')" id="tabBtn-proyek" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition text-center truncate">Proyek &amp; Biodata</button>
+          </div>
         </div>
 
-        <div class="p-5 sm:p-6 overflow-y-auto flex-1 text-left space-y-6">
+        <div class="p-4 sm:p-6 overflow-y-auto flex-1 text-left space-y-5">
           <div id="uploadStatusBanner" class="hidden p-3.5 rounded-xl border text-xs font-medium leading-relaxed"></div>
 
           <!-- TAB 1: CV & FOTO PROFIL -->
-          <div id="tab-cv_foto" class="space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Berkas CV (PDF / Gambar / DOCX)</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 break-all" id="currentCvInfo">Belum ada berkas CV terunggah.</p>
-                <input type="file" id="inputCvPdf" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-50 file:text-teal-800 file:font-semibold" />
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="handleUploadCv()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">Unggah CV</button>
-                  <button id="removeCvBtn" type="button" onclick="handleRemoveCv()" class="hidden px-3 py-2 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus CV</button>
+          <div id="tab-cv_foto" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+              <div class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Berkas CV (PDF / Gambar / DOCX)</div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 truncate" id="currentCvInfo">Belum ada berkas CV terunggah.</p>
+                  <input type="file" id="inputCvPdf" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="block w-full text-xs text-slate-500 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-50 dark:file:bg-teal-950/60 file:text-teal-800 dark:file:text-teal-300 file:font-semibold cursor-pointer" />
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <button type="button" onclick="handleUploadCv()" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition text-center">Unggah CV</button>
+                  <button id="removeCvBtn" type="button" onclick="handleRemoveCv()" class="hidden px-3.5 py-2 rounded-lg border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-semibold transition">Hapus CV</button>
                 </div>
               </div>
 
-              <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Foto Profil (PNG / JPG / WEBP)</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 break-all" id="currentPhotoInfo">Belum ada foto profil terunggah.</p>
-                <input type="file" id="inputPhotoImg" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-800 file:font-semibold" />
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="handleUploadPhoto()" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Unggah Foto</button>
-                  <button id="removePhotoBtn" type="button" onclick="handleRemovePhoto()" class="hidden px-3 py-2 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus Foto</button>
+              <div class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Foto Profil (PNG / JPG / WEBP)</div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 truncate" id="currentPhotoInfo">Belum ada foto profil terunggah.</p>
+                  <input type="file" id="inputPhotoImg" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-500 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 dark:file:bg-blue-950/60 file:text-blue-800 dark:file:text-blue-300 file:font-semibold cursor-pointer" />
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <button type="button" onclick="handleUploadPhoto()" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition text-center">Unggah Foto</button>
+                  <button id="removePhotoBtn" type="button" onclick="handleRemovePhoto()" class="hidden px-3.5 py-2 rounded-lg border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-semibold transition">Hapus Foto</button>
                 </div>
               </div>
             </div>
@@ -1963,11 +1969,14 @@
       ['cv_foto', 'sertifikat', 'dokumen', 'proyek'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tabBtn-${t}`);
-        btn.classList.toggle('border-blue-700', t === tab);
-        btn.classList.toggle('text-blue-700', t === tab);
-        btn.classList.toggle('dark:text-blue-400', t === tab);
-        btn.classList.toggle('border-transparent', t !== tab);
-        btn.classList.toggle('text-slate-500', t !== tab);
+        const active = t === tab;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('dark:bg-slate-900', active);
+        btn.classList.toggle('text-blue-700', active);
+        btn.classList.toggle('dark:text-blue-400', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
       });
     }
 
@@ -2051,9 +2060,12 @@
         : 'Belum ada berkas CV terunggah.';
       document.getElementById('removeCvBtn').classList.toggle('hidden', !DATA.profile.cv_url);
 
-      document.getElementById('currentPhotoInfo').textContent = DATA.profile.photo_url
-        ? `Foto aktif: ${DATA.profile.photo_url}`
+      const photoInfoEl = document.getElementById('currentPhotoInfo');
+      const photoFileName = DATA.profile.photo_url ? DATA.profile.photo_url.split('/').pop() : '';
+      photoInfoEl.textContent = photoFileName
+        ? `Foto aktif: ${photoFileName}`
         : 'Belum ada foto profil terunggah.';
+      photoInfoEl.title = DATA.profile.photo_url || '';
       document.getElementById('removePhotoBtn').classList.toggle('hidden', !DATA.profile.photo_url);
 
       document.getElementById('sandiCertList').innerHTML = (DATA.certificates || []).map(c => `
