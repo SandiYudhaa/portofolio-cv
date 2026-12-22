@@ -1051,6 +1051,27 @@
   },
   "projects": [
     {
+      "id": "proj_simontu",
+      "category": "Kerja Praktik • UPT IJK UNSADA",
+      "title": "SIMONTU UNSADA — Sistem Monitoring Kinerja & Manajemen Tugas Karyawan",
+      "period": "Desember 2026",
+      "tech": [
+        "Laravel 12",
+        "PHP",
+        "MySQL",
+        "Tailwind CSS",
+        "HTML/CSS"
+      ],
+      "summary": "Aplikasi web monitoring kinerja dan manajemen tugas karyawan berbasis Laravel untuk kebutuhan Kerja Praktik di UPT Infrastruktur dan Jaringan Komputer (UPT IJK) Universitas Darma Persada.",
+      "highlights": [
+        "Manajemen hak akses berbasis peran (RBAC) untuk 4 jenis pengguna: Admin, Kepala UPT, Staf/PIC, dan Pelapor Eksternal.",
+        "Otomatisasi progres tugas 4 tahap (T1–T4) berbobot 25% per tahap serta penandaan status Terlambat secara otomatis.",
+        "Perhitungan skor kinerja objektif dengan formula 60/40 (60% rata-rata progres dan 40% ketepatan waktu).",
+        "Pelaporan kendala eksternal, penerusan tiket lintas unit kerja, dan ekspor rekapitulasi laporan dalam format PDF serta CSV."
+      ],
+      "repo": "https://github.com/SandiYudhaa/simontu-unsada"
+    },
+    {
       "id": "proj_kereta",
       "category": "Pemrograman Web Lanjutan",
       "title": "Sistem Pemesanan Tiket Kereta Online",
@@ -1536,16 +1557,19 @@
         <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.76] text-justify">${esc(DATA.award.desc)}</p>
       `;
 
-      document.getElementById('projectList').innerHTML = (DATA.projects || []).map(pr => `
-        <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-5 text-left h-full">
+      const projectItems = DATA.projects || [];
+      document.getElementById('projectList').innerHTML = projectItems.map((pr, idx) => {
+        const isFeatured = projectItems.length % 2 === 1 && idx === 0;
+        return `
+        <article class="card-surface ${isFeatured ? 'md:col-span-2' : ''} rounded-2xl p-6 flex flex-col justify-between gap-5 text-left h-full">
           <div class="space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200/70 dark:border-teal-800/60 text-[11px] font-mono font-semibold text-teal-700 dark:text-teal-300">${esc(pr.category)}</span>
               <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${esc(pr.period)}</span>
             </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${esc(pr.title)}</h3>
+            <h3 class="font-display font-bold ${isFeatured ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'} text-slate-900 dark:text-white leading-snug">${esc(pr.title)}</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.75] text-justify">${esc(pr.summary)}</p>
-            <ul class="premium-list space-y-1.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68] text-justify">
+            <ul class="premium-list ${isFeatured ? 'grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2' : 'space-y-1.5'} text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-[1.68] text-justify">
               ${(pr.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}
             </ul>
           </div>
@@ -1553,10 +1577,10 @@
             <div class="flex flex-wrap gap-1.5">
               ${(pr.tech || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 border border-blue-200/60 dark:border-blue-800/50 text-blue-800 dark:text-blue-300 font-mono text-[11px] font-medium">${esc(t)}</span>`).join('')}
             </div>
-            ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline">Repositori &rarr;</a>` : ''}
+            ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline shrink-0">Repositori &rarr;</a>` : ''}
           </div>
-        </article>
-      `).join('');
+        </article>`;
+      }).join('');
 
       document.getElementById('organizationList').innerHTML = (DATA.organizations || []).map((o, i) => `
         <div class="${i > 0 ? 'pt-4' : ''} space-y-1.5">

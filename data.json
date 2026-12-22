@@ -61,6 +61,27 @@
   },
   "projects": [
     {
+      "id": "proj_simontu",
+      "category": "Kerja Praktik • UPT IJK UNSADA",
+      "title": "SIMONTU UNSADA — Sistem Monitoring Kinerja & Manajemen Tugas Karyawan",
+      "period": "Desember 2026",
+      "tech": [
+        "Laravel 12",
+        "PHP",
+        "MySQL",
+        "Tailwind CSS",
+        "HTML/CSS"
+      ],
+      "summary": "Aplikasi web monitoring kinerja dan manajemen tugas karyawan berbasis Laravel untuk kebutuhan Kerja Praktik di UPT Infrastruktur dan Jaringan Komputer (UPT IJK) Universitas Darma Persada.",
+      "highlights": [
+        "Manajemen hak akses berbasis peran (RBAC) untuk 4 jenis pengguna: Admin, Kepala UPT, Staf/PIC, dan Pelapor Eksternal.",
+        "Otomatisasi progres tugas 4 tahap (T1–T4) berbobot 25% per tahap serta penandaan status Terlambat secara otomatis.",
+        "Perhitungan skor kinerja objektif dengan formula 60/40 (60% rata-rata progres dan 40% ketepatan waktu).",
+        "Pelaporan kendala eksternal, penerusan tiket lintas unit kerja, dan ekspor rekapitulasi laporan dalam format PDF serta CSV."
+      ],
+      "repo": "https://github.com/SandiYudhaa/simontu-unsada"
+    },
+    {
       "id": "proj_kereta",
       "category": "Pemrograman Web Lanjutan",
       "title": "Sistem Pemesanan Tiket Kereta Online",
