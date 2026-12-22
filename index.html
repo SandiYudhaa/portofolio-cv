@@ -945,23 +945,63 @@
           <!-- TAB 4: PROYEK & BIODATA -->
           <div id="tab-proyek" class="hidden space-y-6">
             <div class="space-y-3">
-              <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Daftar Proyek</div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Daftar Proyek</div>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Klik Edit untuk ubah atau kelola tautan</span>
+              </div>
               <div id="sandiProjectList" class="space-y-2.5"></div>
             </div>
-            <form id="addProjectForm" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="font-semibold text-sm text-slate-900 dark:text-white">Tambah Proyek Baru</div>
+            <form id="addProjectForm" class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 space-y-3.5">
+              <input type="hidden" name="edit_id" id="projectEditId" value="" />
+              <div class="flex items-center justify-between gap-2">
+                <div id="projectFormTitle" class="font-display font-bold text-sm text-slate-900 dark:text-white">Tambah Proyek Baru</div>
+                <button id="cancelEditProjectBtn" type="button" onclick="resetProjectForm()" class="hidden px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold transition">Batal Edit</button>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input name="title" required placeholder="Judul Proyek" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="category" placeholder="Kategori" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="period" placeholder="Periode" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+                <input name="title" required placeholder="Judul Proyek" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                <input name="category" placeholder="Kategori (mis. Kerja Praktik)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                <input name="period" placeholder="Periode (mis. Desember 2026)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input name="tech" placeholder="Teknologi (pisahkan dengan koma)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-                <input name="repo" placeholder="Tautan Repositori GitHub" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+              <div>
+                <input name="tech" placeholder="Teknologi (pisahkan dengan koma, mis. Laravel 12, PHP, MySQL)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
               </div>
-              <textarea name="summary" rows="2" placeholder="Ringkasan proyek" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
-              <textarea name="highlights" rows="3" placeholder="Poin fitur utama (satu baris per poin)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"></textarea>
-              <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-blue-600 text-white text-xs font-semibold">Simpan Proyek</button>
+
+              <!-- Tautan Proyek (Opsional — CRUD per Link) -->
+              <div class="p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Tautan Proyek (Opsional)</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">Kosongkan kolom jika tautan ingin dihapus / tidak ditampilkan</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Link GitHub</label>
+                    <div class="flex items-center gap-1.5">
+                      <input name="repo" type="text" inputmode="url" placeholder="Link GitHub (contoh: https://github.com/username/repo)" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                      <button type="button" onclick="clearProjectLinkField('repo')" title="Hapus Link GitHub" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-red-600 hover:border-red-300 text-xs transition shrink-0">✕</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Link Website / Demo</label>
+                    <div class="flex items-center gap-1.5">
+                      <input name="web_url" type="text" inputmode="url" placeholder="Link Website (contoh: https://nama-web.vercel.app)" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                      <button type="button" onclick="clearProjectLinkField('web_url')" title="Hapus Link Website" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-red-600 hover:border-red-300 text-xs transition shrink-0">✕</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Link YouTube</label>
+                    <div class="flex items-center gap-1.5">
+                      <input name="youtube_url" type="text" inputmode="url" placeholder="Link YouTube (contoh: https://youtube.com/watch?v=...)" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-red-600" />
+                      <button type="button" onclick="clearProjectLinkField('youtube_url')" title="Hapus Link YouTube" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-red-600 hover:border-red-300 text-xs transition shrink-0">✕</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <textarea name="summary" rows="2" placeholder="Ringkasan proyek" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+              <textarea name="highlights" rows="3" placeholder="Poin fitur utama (satu baris per poin)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button id="projectSubmitBtn" type="submit" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold transition">Simpan Proyek</button>
+              </div>
             </form>
 
             <form id="editProfileForm" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
@@ -1069,7 +1109,9 @@
         "Perhitungan skor kinerja objektif dengan formula 60/40 (60% rata-rata progres dan 40% ketepatan waktu).",
         "Pelaporan kendala eksternal, penerusan tiket lintas unit kerja, dan ekspor rekapitulasi laporan dalam format PDF serta CSV."
       ],
-      "repo": "https://github.com/SandiYudhaa/simontu-unsada"
+      "repo": "https://github.com/SandiYudhaa/simontu-unsada",
+      "web_url": "",
+      "youtube_url": ""
     },
     {
       "id": "proj_kereta",
@@ -1088,7 +1130,9 @@
         "Pencarian jadwal kereta dengan filter rute, tanggal, dan kelas perjalanan.",
         "Alur pemesanan tiket lengkap, riwayat transaksi detail, dashboard data kereta, serta fitur testimoni dan rating perjalanan."
       ],
-      "repo": "https://github.com/SandiYudhaa"
+      "repo": "https://github.com/SandiYudhaa",
+      "web_url": "",
+      "youtube_url": ""
     },
     {
       "id": "proj_iot",
@@ -1108,7 +1152,9 @@
         "Menghitung serta menampilkan jumlah slot parkir tersisa maupun notifikasi parkir penuh pada layar LCD I2C.",
         "Menggerakkan motor servo untuk membuka dan menutup palang parkir secara otomatis sesuai status sensor."
       ],
-      "repo": "https://github.com/SandiYudhaa"
+      "repo": "https://github.com/SandiYudhaa",
+      "web_url": "",
+      "youtube_url": ""
     }
   ],
   "organizations": [
@@ -1577,7 +1623,21 @@
             <div class="flex flex-wrap gap-1.5">
               ${(pr.tech || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 border border-blue-200/60 dark:border-blue-800/50 text-blue-800 dark:text-blue-300 font-mono text-[11px] font-medium">${esc(t)}</span>`).join('')}
             </div>
-            ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline shrink-0">Repositori &rarr;</a>` : ''}
+            ${(pr.repo || pr.web_url || pr.youtube_url) ? `
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${pr.repo ? `<a href="${escAttr(pr.repo)}" target="_blank" rel="noopener" class="btn-interactive inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-600 dark:hover:border-blue-400 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-blue-400 text-xs font-semibold">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub</span>
+              </a>` : ''}
+              ${pr.web_url ? `<a href="${escAttr(pr.web_url)}" target="_blank" rel="noopener" class="btn-interactive inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-teal-300/80 dark:border-teal-800 bg-teal-50/80 dark:bg-teal-950/50 hover:border-teal-600 text-teal-800 dark:text-teal-300 text-xs font-semibold">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Website</span>
+              </a>` : ''}
+              ${pr.youtube_url ? `<a href="${escAttr(pr.youtube_url)}" target="_blank" rel="noopener" class="btn-interactive inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-red-300/80 dark:border-red-900 bg-red-50/80 dark:bg-red-950/50 hover:border-red-600 text-red-700 dark:text-red-300 text-xs font-semibold">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span>YouTube</span>
+              </a>` : ''}
+            </div>` : ''}
           </div>
         </article>`;
       }).join('');
@@ -2282,15 +2342,26 @@
         `).join('')
         : `<div class="text-xs text-slate-500">Belum ada dokumen pendukung yang diunggah.</div>`;
 
-      document.getElementById('sandiProjectList').innerHTML = (DATA.projects || []).map(p => `
-        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-          <div>
-            <div class="font-semibold text-xs sm:text-sm text-slate-900 dark:text-white">${esc(p.title)}</div>
+      document.getElementById('sandiProjectList').innerHTML = (DATA.projects || []).map(p => {
+        const linkBadges = [];
+        if (p.repo) linkBadges.push('<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-medium">GitHub</span>');
+        if (p.web_url) linkBadges.push('<span class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-[10px] font-medium">Website</span>');
+        if (p.youtube_url) linkBadges.push('<span class="px-1.5 py-0.5 rounded bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-medium">YouTube</span>');
+        return `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="font-semibold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug">${esc(p.title)}</div>
             <div class="text-xs text-slate-500">${esc(p.category)} &bull; ${esc(p.period)}</div>
+            <div class="flex flex-wrap items-center gap-1 pt-0.5">
+              ${linkBadges.length ? linkBadges.join('') : '<span class="text-[10px] text-slate-400 italic">Belum ada tautan</span>'}
+            </div>
           </div>
-          <button type="button" onclick="handleDeleteProject('${escAttr(p.id)}')" class="px-2.5 py-1 rounded-lg border border-red-300 text-red-600 text-xs font-semibold">Hapus</button>
-        </div>
-      `).join('');
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="startEditProject('${escAttr(p.id)}')" class="px-3 py-1.5 rounded-lg border border-blue-300 dark:border-blue-800 text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs font-semibold transition">Edit</button>
+            <button type="button" onclick="handleDeleteProject('${escAttr(p.id)}')" class="px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-semibold transition">Hapus</button>
+          </div>
+        </div>`;
+      }).join('');
 
       const pf = document.getElementById('editProfileForm');
       ['name', 'gpa', 'role', 'phone', 'email', 'location', 'github', 'summary'].forEach(k => {
@@ -2480,26 +2551,86 @@
       }
     }
 
+    function normalizeExternalUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\//i.test(val)) return val;
+      return 'https://' + val;
+    }
+
+    function clearProjectLinkField(fieldName) {
+      const form = document.getElementById('addProjectForm');
+      if (form && form.elements[fieldName]) {
+        form.elements[fieldName].value = '';
+        form.elements[fieldName].focus();
+      }
+    }
+
+    function resetProjectForm() {
+      const form = document.getElementById('addProjectForm');
+      if (!form) return;
+      form.reset();
+      document.getElementById('projectEditId').value = '';
+      document.getElementById('projectFormTitle').textContent = 'Tambah Proyek Baru';
+      document.getElementById('projectSubmitBtn').textContent = 'Simpan Proyek';
+      document.getElementById('cancelEditProjectBtn').classList.add('hidden');
+    }
+
+    function startEditProject(id) {
+      const proj = (DATA.projects || []).find(p => p.id === id);
+      if (!proj) return;
+      const form = document.getElementById('addProjectForm');
+      document.getElementById('projectEditId').value = proj.id;
+      form.elements['title'].value = proj.title || '';
+      form.elements['category'].value = proj.category || '';
+      form.elements['period'].value = proj.period || '';
+      form.elements['tech'].value = Array.isArray(proj.tech) ? proj.tech.join(', ') : '';
+      form.elements['repo'].value = proj.repo || '';
+      form.elements['web_url'].value = proj.web_url || '';
+      form.elements['youtube_url'].value = proj.youtube_url || '';
+      form.elements['summary'].value = proj.summary || '';
+      form.elements['highlights'].value = Array.isArray(proj.highlights) ? proj.highlights.join('\n') : '';
+
+      document.getElementById('projectFormTitle').textContent = `Edit Proyek: ${proj.title}`;
+      document.getElementById('projectSubmitBtn').textContent = 'Simpan Perubahan';
+      document.getElementById('cancelEditProjectBtn').classList.remove('hidden');
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     document.getElementById('addProjectForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      DATA.projects.unshift({
-        id: 'proj_' + Date.now(),
-        title: fd.get('title').trim(),
-        category: (fd.get('category') || 'Proyek').trim(),
-        period: (fd.get('period') || '').trim(),
+      const editId = String(fd.get('edit_id') || '').trim();
+
+      const projectObj = {
+        id: editId || ('proj_' + Date.now()),
+        title: String(fd.get('title') || '').trim(),
+        category: String(fd.get('category') || 'Proyek').trim() || 'Proyek',
+        period: String(fd.get('period') || '').trim(),
         tech: String(fd.get('tech') || '').split(',').map(s => s.trim()).filter(Boolean),
-        repo: (fd.get('repo') || DATA.profile.github).trim(),
-        summary: (fd.get('summary') || '').trim(),
+        repo: normalizeExternalUrl(fd.get('repo')),
+        web_url: normalizeExternalUrl(fd.get('web_url')),
+        youtube_url: normalizeExternalUrl(fd.get('youtube_url')),
+        summary: String(fd.get('summary') || '').trim(),
         highlights: String(fd.get('highlights') || '').split('\n').map(s => s.trim()).filter(Boolean)
-      });
-      setBanner('Menyimpan proyek...', 'info');
+      };
+
+      const isEdit = Boolean(editId);
+      if (isEdit) {
+        const idx = DATA.projects.findIndex(p => p.id === editId);
+        if (idx !== -1) DATA.projects[idx] = projectObj;
+        else DATA.projects.unshift(projectObj);
+      } else {
+        DATA.projects.unshift(projectObj);
+      }
+
+      setBanner(isEdit ? 'Menyimpan perubahan proyek...' : 'Menyimpan proyek baru...', 'info');
       try {
-        await syncDataJsonToGithub('Tambah proyek portofolio');
-        e.target.reset();
+        await syncDataJsonToGithub(isEdit ? `Perbarui proyek ${projectObj.title}` : `Tambah proyek ${projectObj.title}`);
+        resetProjectForm();
         renderAll();
-        setBanner('Proyek berhasil disimpan.', 'success');
-        showToast('Proyek ditambahkan.');
+        setBanner(isEdit ? 'Perubahan proyek dan tautan berhasil disimpan.' : 'Proyek berhasil disimpan.', 'success');
+        showToast(isEdit ? 'Proyek diperbarui.' : 'Proyek ditambahkan.');
       } catch (err) {
         setBanner(err.message, 'error');
       }
@@ -2508,6 +2639,7 @@
     async function handleDeleteProject(id) {
       if (!confirm('Hapus proyek ini?')) return;
       DATA.projects = DATA.projects.filter(p => p.id !== id);
+      if (document.getElementById('projectEditId').value === id) resetProjectForm();
       setBanner('Menghapus proyek...', 'info');
       try {
         await syncDataJsonToGithub('Hapus proyek');

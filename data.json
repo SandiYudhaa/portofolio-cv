@@ -79,7 +79,9 @@
         "Perhitungan skor kinerja objektif dengan formula 60/40 (60% rata-rata progres dan 40% ketepatan waktu).",
         "Pelaporan kendala eksternal, penerusan tiket lintas unit kerja, dan ekspor rekapitulasi laporan dalam format PDF serta CSV."
       ],
-      "repo": "https://github.com/SandiYudhaa/simontu-unsada"
+      "repo": "https://github.com/SandiYudhaa/simontu-unsada",
+      "web_url": "",
+      "youtube_url": ""
     },
     {
       "id": "proj_kereta",
@@ -98,7 +100,9 @@
         "Pencarian jadwal kereta dengan filter rute, tanggal, dan kelas perjalanan.",
         "Alur pemesanan tiket lengkap, riwayat transaksi detail, dashboard data kereta, serta fitur testimoni dan rating perjalanan."
       ],
-      "repo": "https://github.com/SandiYudhaa"
+      "repo": "https://github.com/SandiYudhaa",
+      "web_url": "",
+      "youtube_url": ""
     },
     {
       "id": "proj_iot",
@@ -118,7 +122,9 @@
         "Menghitung serta menampilkan jumlah slot parkir tersisa maupun notifikasi parkir penuh pada layar LCD I2C.",
         "Menggerakkan motor servo untuk membuka dan menutup palang parkir secara otomatis sesuai status sensor."
       ],
-      "repo": "https://github.com/SandiYudhaa"
+      "repo": "https://github.com/SandiYudhaa",
+      "web_url": "",
+      "youtube_url": ""
     }
   ],
   "organizations": [
